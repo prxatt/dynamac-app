@@ -414,6 +414,8 @@ final class IntentPlanBoard: ObservableObject {
     }
 
     func startFocus(item: IntentFocusableItem?) {
+        // Replacing a running session: drop its meeting length and no-breaks rule first.
+        if focusPhase != .idle { resetFocusState() }
         let target = item ?? liveEvent.map { IntentFocusableItem.event($0) }
         // Focusing on a meeting lasts exactly as long as what is left of it; otherwise the chosen block.
         var duration = configuredFocusMinutes * 60

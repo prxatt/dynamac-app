@@ -56,7 +56,7 @@ struct MediaSettings: View {
             }
             SettingsGroup(
                 title: "Media controls",
-                footer: "Optional lyrics read local Music metadata, then send the track, artist, album and duration to the LRCLIB service. Catalogue licensing is not yet cleared for commercial release."
+                footer: "Optional lyrics read local Music metadata, then send the track, artist, album and duration to LRCLIB, a community lyrics service."
             ) {
                 MusicSlotConfigurationView()
                 Divider()

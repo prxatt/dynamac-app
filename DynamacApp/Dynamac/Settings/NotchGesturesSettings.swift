@@ -75,7 +75,7 @@ struct NotchGesturesSettings: View {
                 Divider()
                 SettingsToggleRow(
                     "Welcome sound",
-                    detail: "The same stinger as first setup, about 17 seconds. It plays at most once per restart.",
+                    detail: "The same music as first setup. It plays at most once per restart.",
                     isOn: $welcomeSound)
                 if openOnHover {
                     Divider()

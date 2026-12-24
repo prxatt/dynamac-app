@@ -57,6 +57,7 @@ final class LocationPermissionRequester: NSObject, CLLocationManagerDelegate {
     static let shared = LocationPermissionRequester()
     private let manager = CLLocationManager()
     private var continuation: CheckedContinuation<Bool, Never>?
+    private var timeout: Task<Void, Never>?
 
     static var isAuthorized: Bool {
         let status = CLLocationManager().authorizationStatus
@@ -71,16 +72,26 @@ final class LocationPermissionRequester: NSObject, CLLocationManagerDelegate {
         return await withCheckedContinuation { continuation in
             self.continuation = continuation
             manager.requestWhenInUseAuthorization()
+            // macOS may never answer (no prompt shown); the welcome screen must not stay busy for good.
+            timeout = Task { [weak self] in
+                try? await Task.sleep(for: .seconds(60))
+                guard !Task.isCancelled else { return }
+                self?.finish(false)
+            }
         }
+    }
+
+    private func finish(_ granted: Bool) {
+        timeout?.cancel()
+        timeout = nil
+        continuation?.resume(returning: granted)
+        continuation = nil
     }
 
     nonisolated func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
         let status = manager.authorizationStatus
         guard status != .notDetermined else { return }
         let granted = status == .authorizedAlways || status == .authorized
-        Task { @MainActor in
-            self.continuation?.resume(returning: granted)
-            self.continuation = nil
-        }
+        Task { @MainActor in self.finish(granted) }
     }
 }

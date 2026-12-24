@@ -8,7 +8,6 @@ import SwiftUI
 
 struct IntentPanelView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @EnvironmentObject var vm: DynamacViewModel
     @ObservedObject private var board = IntentPlanBoard.shared
     @Default(.dynamacGlassStyle) private var glassStyle
     @Namespace private var modePillNamespace
@@ -33,13 +32,7 @@ struct IntentPanelView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        .onChange(of: board.focusActive) { _, active in
-            vm.isWorkoutActive = active
-            vm.isWorkoutLocked = active
-        }
         .onAppear {
-            vm.isWorkoutActive = board.focusActive
-            vm.isWorkoutLocked = board.focusActive
             board.refreshDay()
             Task { await board.refresh() }
         }

@@ -35,8 +35,6 @@ final class DynamacViewModel: NSObject, ObservableObject {
     @Published var isBatteryPopoverActive = false
 
     // Mirrors of WorkoutSessionManager state so layout can react without observing it.
-    @Published var isWorkoutActive = false
-    @Published var isWorkoutLocked = false
 
     @Published var screenUUID: String?
     @Published var notchSize: CGSize
