@@ -1,0 +1,17 @@
+// Stable local development signing for Dynamac.
+// Prefer real Apple Development when DEVELOPMENT_TEAM is set (Xcode Accounts).
+// Otherwise scripts/run-dynamac.sh installs a stable "Dynamac Local Signing" identity
+// and copies the app to ~/Applications/Dynamac.app so TCC permissions stick.
+
+CODE_SIGN_STYLE = Automatic
+CODE_SIGN_IDENTITY = Apple Development
+CODE_SIGN_ALLOW_ENTITLEMENTS_MODIFICATION = YES
+ENABLE_HARDENED_RUNTIME = YES
+
+// Override in local.xcconfig (gitignored) with your Team ID, e.g.:
+// DEVELOPMENT_TEAM = ABCD123456
+DEVELOPMENT_TEAM =
+
+// Bundle identity must never thrash — TCC keys off this + signature.
+PRODUCT_BUNDLE_IDENTIFIER = com.dynamac.app
+PRODUCT_NAME = Dynamac

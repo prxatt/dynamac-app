@@ -1,0 +1,2107 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "!": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "!"
+          }
+        }
+      }
+    },
+    "25 min": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "25 min"
+          }
+        }
+      }
+    },
+    ":": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": ":"
+          }
+        }
+      }
+    },
+    "AM": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "AM"
+          }
+        }
+      }
+    },
+    "Accent color": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Accent color"
+          }
+        }
+      }
+    },
+    "Add": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Add"
+          }
+        }
+      }
+    },
+    "Add a task or event": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Add a task or event"
+          }
+        }
+      }
+    },
+    "Add animation": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Add animation"
+          }
+        }
+      }
+    },
+    "Add files to Shelf": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Add files to Shelf"
+          }
+        }
+      }
+    },
+    "Adds this control to the first empty slot": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Adds this control to the first empty slot"
+          }
+        }
+      }
+    },
+    "Advanced sections": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Advanced sections"
+          }
+        }
+      }
+    },
+    "Agent filters and connections": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Agent filters and connections"
+          }
+        }
+      }
+    },
+    "Agents": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Agents"
+          }
+        }
+      }
+    },
+    "Agents that connect can report what they are working on, so LIVE task labels show in the notch. Nothing is sent off your Mac.": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Agents that connect can report what they are working on, so LIVE task labels show in the notch. Nothing is sent off your Mac."
+          }
+        }
+      }
+    },
+    "Agents. Choose one to show the agent panel.": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Agents. Choose one to show the agent panel."
+          }
+        }
+      }
+    },
+    "AirDrop": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "AirDrop"
+          }
+        }
+      }
+    },
+    "Album art": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Album art"
+          }
+        }
+      }
+    },
+    "All day": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "All day"
+          }
+        }
+      }
+    },
+    "Allowance": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Allowance"
+          }
+        }
+      }
+    },
+    "Always show tabs": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Always show tabs"
+          }
+        }
+      }
+    },
+    "An agent finished": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "An agent finished"
+          }
+        }
+      }
+    },
+    "An agent needs you": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "An agent needs you"
+          }
+        }
+      }
+    },
+    "Anytime": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Anytime"
+          }
+        }
+      }
+    },
+    "Back": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Back"
+          }
+        }
+      }
+    },
+    "Back 15 seconds": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Back 15 seconds"
+          }
+        }
+      }
+    },
+    "Back to Codex allowance": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Back to Codex allowance"
+          }
+        }
+      }
+    },
+    "Back to plans": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Back to plans"
+          }
+        }
+      }
+    },
+    "Back to your plans": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Back to your plans"
+          }
+        }
+      }
+    },
+    "Battery": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Battery"
+          }
+        }
+      }
+    },
+    "Battery Settings…": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Battery Settings…"
+          }
+        }
+      }
+    },
+    "Battery indicator": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Battery indicator"
+          }
+        }
+      }
+    },
+    "Calendar": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Calendar"
+          }
+        }
+      }
+    },
+    "Camera mirror": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Camera mirror"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "Celsius": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Celsius"
+          }
+        }
+      }
+    },
+    "Check again": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Check again"
+          }
+        }
+      }
+    },
+    "Check your connection, then try again.": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Check your connection, then try again."
+          }
+        }
+      }
+    },
+    "Choose a city in Settings, Planning, or allow location in System Settings.": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Choose a city in Settings, Planning, or allow location in System Settings."
+          }
+        }
+      }
+    },
+    "Choose files to keep on Shelf": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Choose files to keep on Shelf"
+          }
+        }
+      }
+    },
+    "Choose your music.": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Choose your music."
+          }
+        }
+      }
+    },
+    "Circle": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Circle"
+          }
+        }
+      }
+    },
+    "City": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "City"
+          }
+        }
+      }
+    },
+    "Claude Code does not tell DynaMac its window size. Automatic shows context left only once usage passes 200K, which proves the 1M window. Choose your window to see it sooner.": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Claude Code does not tell DynaMac its window size. Automatic shows context left only once usage passes 200K, which proves the 1M window. Choose your window to see it sooner."
+          }
+        }
+      }
+    },
+    "Claude Code reports plan limits from its status line, in terminal sessions. The desktop app does not.": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Claude Code reports plan limits from its status line, in terminal sessions. The desktop app does not."
+          }
+        }
+      }
+    },
+    "Claude context window": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Claude context window"
+          }
+        }
+      }
+    },
+    "Clear slot": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Clear slot"
+          }
+        }
+      }
+    },
+    "Click an orb for context.": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Click an orb for context."
+          }
+        }
+      }
+    },
+    "Close": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Close"
+          }
+        }
+      }
+    },
+    "Coming up": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Coming up"
+          }
+        }
+      }
+    },
+    "Complete": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Complete"
+          }
+        }
+      }
+    },
+    "Complete task and end focus": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Complete task and end focus"
+          }
+        }
+      }
+    },
+    "Completed": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Completed"
+          }
+        }
+      }
+    },
+    "Compression": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Compression"
+          }
+        }
+      }
+    },
+    "Connect DynaMac": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Connect DynaMac"
+          }
+        }
+      }
+    },
+    "Convert": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Convert"
+          }
+        }
+      }
+    },
+    "Counting your history…": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Counting your history…"
+          }
+        }
+      }
+    },
+    "Create category": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Create category"
+          }
+        }
+      }
+    },
+    "Custom": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Custom"
+          }
+        }
+      }
+    },
+    "Decrease duration": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Decrease duration"
+          }
+        }
+      }
+    },
+    "Default": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Default"
+          }
+        }
+      }
+    },
+    "Drag a control onto a slot, drag slots to swap them, or click a control to add it.": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Drag a control onto a slot, drag slots to swap them, or click a control to add it."
+          }
+        }
+      }
+    },
+    "Drag or use left and right arrow keys to change duration": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Drag or use left and right arrow keys to change duration"
+          }
+        }
+      }
+    },
+    "Drop a slot here to empty it": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Drop a slot here to empty it"
+          }
+        }
+      }
+    },
+    "Drop or choose files": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Drop or choose files"
+          }
+        }
+      }
+    },
+    "Duration": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Duration"
+          }
+        }
+      }
+    },
+    "DynaMac": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "DynaMac"
+          }
+        }
+      }
+    },
+    "DynaMac Settings…": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "DynaMac Settings…"
+          }
+        }
+      }
+    },
+    "DynaMac access needed for window reading": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "DynaMac access needed for window reading"
+          }
+        }
+      }
+    },
+    "DynaMac needs your approximate location, rounded to about 10 km, only to show the forecast.": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "DynaMac needs your approximate location, rounded to about 10 km, only to show the forecast."
+          }
+        }
+      }
+    },
+    "Edit": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Edit"
+          }
+        }
+      }
+    },
+    "Edit…": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Edit…"
+          }
+        }
+      }
+    },
+    "Enter a full web address that starts with https://": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Enter a full web address that starts with https://"
+          }
+        }
+      }
+    },
+    "Event location": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Event location"
+          }
+        }
+      }
+    },
+    "Expiry dates unreported": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Expiry dates unreported"
+          }
+        }
+      }
+    },
+    "Fahrenheit": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Fahrenheit"
+          }
+        }
+      }
+    },
+    "Focus": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Focus"
+          }
+        }
+      }
+    },
+    "Focus duration": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Focus duration"
+          }
+        }
+      }
+    },
+    "Focus on this item": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Focus on this item"
+          }
+        }
+      }
+    },
+    "Focus progress": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Focus progress"
+          }
+        }
+      }
+    },
+    "Format": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Format"
+          }
+        }
+      }
+    },
+    "Forward 15 seconds": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Forward 15 seconds"
+          }
+        }
+      }
+    },
+    "Free to use. Built to be used every day.": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Free to use. Built to be used every day."
+          }
+        }
+      }
+    },
+    "Free to use. No payment, no account.": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Free to use. No payment, no account."
+          }
+        }
+      }
+    },
+    "Get Pear Desktop": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Get Pear Desktop"
+          }
+        }
+      }
+    },
+    "Getting the forecast": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Getting the forecast"
+          }
+        }
+      }
+    },
+    "Glass follows your wallpaper. Solid dark keeps the surface opaque.": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Glass follows your wallpaper. Solid dark keeps the surface opaque."
+          }
+        }
+      }
+    },
+    "Gradient": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Gradient"
+          }
+        }
+      }
+    },
+    "Hello": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Hello"
+          }
+        }
+      }
+    },
+    "Hide for all apps": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Hide for all apps"
+          }
+        }
+      }
+    },
+    "Hide for the media app only": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Hide for the media app only"
+          }
+        }
+      }
+    },
+    "Hide this suggestion": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Hide this suggestion"
+          }
+        }
+      }
+    },
+    "Hierarchical": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Hierarchical"
+          }
+        }
+      }
+    },
+    "Hour": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Hour"
+          }
+        }
+      }
+    },
+    "Hour, 1 to 12": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Hour, 1 to 12"
+          }
+        }
+      }
+    },
+    "If you connected agents, reopen those apps so they pick up LIVE status.": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "If you connected agents, reopen those apps so they pick up LIVE status."
+          }
+        }
+      }
+    },
+    "Image Size": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Image Size"
+          }
+        }
+      }
+    },
+    "Increase duration": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Increase duration"
+          }
+        }
+      }
+    },
+    "Inline": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Inline"
+          }
+        }
+      }
+    },
+    "Keep them within reach. Drag out when you're ready.": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Keep them within reach. Drag out when you're ready."
+          }
+        }
+      }
+    },
+    "Level": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Level"
+          }
+        }
+      }
+    },
+    "Limits not reported": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Limits not reported"
+          }
+        }
+      }
+    },
+    "Local weather": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Local weather"
+          }
+        }
+      }
+    },
+    "Location is off": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Location is off"
+          }
+        }
+      }
+    },
+    "Location or meeting link": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Location or meeting link"
+          }
+        }
+      }
+    },
+    "Longest side (pixels)": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Longest side (pixels)"
+          }
+        }
+      }
+    },
+    "Lottie JSON address": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Lottie JSON address"
+          }
+        }
+      }
+    },
+    "Low Power Mode": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Low Power Mode"
+          }
+        }
+      }
+    },
+    "Make it your own.": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Make it your own."
+          }
+        }
+      }
+    },
+    "Match menu bar": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Match menu bar"
+          }
+        }
+      }
+    },
+    "Match real notch": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Match real notch"
+          }
+        }
+      }
+    },
+    "Measured from this chat's last request": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Measured from this chat's last request"
+          }
+        }
+      }
+    },
+    "Minute": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Minute"
+          }
+        }
+      }
+    },
+    "Minute, 0 to 59": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Minute, 0 to 59"
+          }
+        }
+      }
+    },
+    "NOW": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "NOW"
+          }
+        }
+      }
+    },
+    "Name": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Name"
+          }
+        }
+      }
+    },
+    "Never hide": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Never hide"
+          }
+        }
+      }
+    },
+    "New category": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "New category"
+          }
+        }
+      }
+    },
+    "New task or event (⌘N)": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "New task or event (⌘N)"
+          }
+        }
+      }
+    },
+    "New task, to-do or event": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "New task, to-do or event"
+          }
+        }
+      }
+    },
+    "Next categories": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Next categories"
+          }
+        }
+      }
+    },
+    "Next expiry dates": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Next expiry dates"
+          }
+        }
+      }
+    },
+    "Next track": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Next track"
+          }
+        }
+      }
+    },
+    "No custom animations yet.": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "No custom animations yet."
+          }
+        }
+      }
+    },
+    "Not now": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Not now"
+          }
+        }
+      }
+    },
+    "Nothing completed yet": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Nothing completed yet"
+          }
+        }
+      }
+    },
+    "Nothing planned": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Nothing planned"
+          }
+        }
+      }
+    },
+    "OK": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "Open DynaMac": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Open DynaMac"
+          }
+        }
+      }
+    },
+    "Open DynaMac from the notch or menu bar.": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Open DynaMac from the notch or menu bar."
+          }
+        }
+      }
+    },
+    "Open Dynamac Settings": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Open Dynamac Settings"
+          }
+        }
+      }
+    },
+    "Open Notch Bubble": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Open Notch Bubble"
+          }
+        }
+      }
+    },
+    "Open access settings…": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Open access settings…"
+          }
+        }
+      }
+    },
+    "Open an agent to connect.": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Open an agent to connect."
+          }
+        }
+      }
+    },
+    "Open music app": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Open music app"
+          }
+        }
+      }
+    },
+    "Optional setup": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Optional setup"
+          }
+        }
+      }
+    },
+    "Optional. Change this later in Settings.": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Optional. Change this later in Settings."
+          }
+        }
+      }
+    },
+    "PM": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "PM"
+          }
+        }
+      }
+    },
+    "Period": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Period"
+          }
+        }
+      }
+    },
+    "Pick where DynaMac listens. You can change this any time in Settings.": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Pick where DynaMac listens. You can change this any time in Settings."
+          }
+        }
+      }
+    },
+    "Plans": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Plans"
+          }
+        }
+      }
+    },
+    "Playback controls": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Playback controls"
+          }
+        }
+      }
+    },
+    "Playback position": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Playback position"
+          }
+        }
+      }
+    },
+    "Power notifications": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Power notifications"
+          }
+        }
+      }
+    },
+    "Power status icons": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Power status icons"
+          }
+        }
+      }
+    },
+    "Preserve Metadata": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Preserve Metadata"
+          }
+        }
+      }
+    },
+    "Preview": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Preview"
+          }
+        }
+      }
+    },
+    "Preview welcome sound": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Preview welcome sound"
+          }
+        }
+      }
+    },
+    "Previous categories": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Previous categories"
+          }
+        }
+      }
+    },
+    "Previous expiry dates": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Previous expiry dates"
+          }
+        }
+      }
+    },
+    "Previous introduction": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Previous introduction"
+          }
+        }
+      }
+    },
+    "Previous track": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Previous track"
+          }
+        }
+      }
+    },
+    "Quick Share service": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Quick Share service"
+          }
+        }
+      }
+    },
+    "Quit Dynamac": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Quit Dynamac"
+          }
+        }
+      }
+    },
+    "Read supported agent window titles and context indicators. LIVE tasks use the agent connection.": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Read supported agent window titles and context indicators. LIVE tasks use the agent connection."
+          }
+        }
+      }
+    },
+    "Rectangle": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Rectangle"
+          }
+        }
+      }
+    },
+    "Remove…": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Remove…"
+          }
+        }
+      }
+    },
+    "Repeat": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Repeat"
+          }
+        }
+      }
+    },
+    "Reset to Defaults": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Reset to Defaults"
+          }
+        }
+      }
+    },
+    "Restart Dynamac": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Restart Dynamac"
+          }
+        }
+      }
+    },
+    "Set city": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Set city"
+          }
+        }
+      }
+    },
+    "Settings": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Settings"
+          }
+        }
+      }
+    },
+    "Show Now Playing only": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Show Now Playing only"
+          }
+        }
+      }
+    },
+    "Show Now Playing only. Agents move beside Settings.": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Show Now Playing only. Agents move beside Settings."
+          }
+        }
+      }
+    },
+    "Show lyrics": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Show lyrics"
+          }
+        }
+      }
+    },
+    "Show lyrics. Sends track details to LRCLIB.": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Show lyrics. Sends track details to LRCLIB."
+          }
+        }
+      }
+    },
+    "Show percentage": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Show percentage"
+          }
+        }
+      }
+    },
+    "Show reset and expiry dates inline": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Show reset and expiry dates inline"
+          }
+        }
+      }
+    },
+    "Show settings button": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Show settings button"
+          }
+        }
+      }
+    },
+    "Shows or hides the build number": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Shows or hides the build number"
+          }
+        }
+      }
+    },
+    "Shuffle": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Shuffle"
+          }
+        }
+      }
+    },
+    "System": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "System"
+          }
+        }
+      }
+    },
+    "TODAY": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "TODAY"
+          }
+        }
+      }
+    },
+    "Temperature": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Temperature"
+          }
+        }
+      }
+    },
+    "This is a tour. Your choice is not saved.": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "This is a tour. Your choice is not saved."
+          }
+        }
+      }
+    },
+    "Tint player with album colors": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Tint player with album colors"
+          }
+        }
+      }
+    },
+    "To-dos": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "To-dos"
+          }
+        }
+      }
+    },
+    "Today": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Today"
+          }
+        }
+      }
+    },
+    "Turn on lyrics (preview). Track, artist, album and duration are sent to LRCLIB.": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Turn on lyrics (preview). Track, artist, album and duration are sent to LRCLIB."
+          }
+        }
+      }
+    },
+    "Use left and right arrow keys, drag, or use the minus and plus buttons": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Use left and right arrow keys, drag, or use the minus and plus buttons"
+          }
+        }
+      }
+    },
+    "Use my location": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Use my location"
+          }
+        }
+      }
+    },
+    "Version": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Version"
+          }
+        }
+      }
+    },
+    "Volume": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Volume"
+          }
+        }
+      }
+    },
+    "Volume level": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Volume level"
+          }
+        }
+      }
+    },
+    "Weather data by Open-Meteo.com": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Weather data by Open-Meteo.com"
+          }
+        }
+      }
+    },
+    "Weather unavailable": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Weather unavailable"
+          }
+        }
+      }
+    },
+    "Welcome tour": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Welcome tour"
+          }
+        }
+      }
+    },
+    "Window access": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Window access"
+          }
+        }
+      }
+    },
+    "Your Mac’s contrast and transparency preferences are respected.": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Your Mac’s contrast and transparency preferences are respected."
+          }
+        }
+      }
+    },
+    "—": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "—"
+          }
+        }
+      }
+    },
+    "▶": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "▶"
+          }
+        }
+      }
+    },
+    "✓": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "✓"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

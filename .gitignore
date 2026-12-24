@@ -1,0 +1,40 @@
+# Local and generated files that never belong in the repository.
+
+# Xcode user state and build products
+xcuserdata/
+*.xcuserstate
+*.xcscheme
+*.xccheckout
+*.pbxuser
+*.xcplayground
+*.xcodeproj/xcshareddata/WorkspaceSettings.xcsettings
+DerivedData/
+build/
+.build/
+.swiftpm/
+*.app
+*.dSYM
+*.ipa
+*.xcarchive
+*.xctest
+Configuration/local.xcconfig
+
+# Dependency managers we do not use (kept out in case a tool creates them)
+Pods/
+podfile.lock
+Carthage/Build/
+
+# Node packages
+node_modules/
+
+# Editors and the OS
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
+*.tmp
+*.log
+
+# Python
+__pycache__/

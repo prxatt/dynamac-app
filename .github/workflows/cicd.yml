@@ -1,0 +1,59 @@
+name: Dynamac CI
+
+# macOS runners are free on public repositories and billed on private ones, so
+# pushes and pull requests only build when the repository is public.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-macos:
+    if: github.event_name == 'workflow_dispatch' || !github.event.repository.private
+    runs-on: macos-latest
+    steps:
+      - name: Fetch sources
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Use Xcode 26
+        uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
+        with:
+          xcode-version: '26'
+
+      - name: Print Xcode version
+        run: xcodebuild -version
+
+      - name: Install the Metal toolchain
+        run: xcodebuild -downloadComponent MetalToolchain
+
+      - name: Test Swift packages
+        run: swift test
+
+      - name: Test status MCP server
+        working-directory: tools/dynamac-status-mcp
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm test
+
+      - name: Fetch package dependencies
+        run: |
+          xcodebuild -resolvePackageDependencies \
+            -project Dynamac.xcodeproj \
+            -scheme Dynamac
+
+      - name: Release build without signing
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project Dynamac.xcodeproj \
+            -scheme Dynamac \
+            -configuration Release \
+            -destination "platform=macOS" \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            build
