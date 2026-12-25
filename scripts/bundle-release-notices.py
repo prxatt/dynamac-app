@@ -2,6 +2,7 @@
 """Collect exact dependency license texts before signing; never touch credentials."""
 from pathlib import Path
 import json
+import os
 import shutil
 import sys
 
@@ -17,9 +18,13 @@ for name in ['LICENSE', 'NOTICES.md', 'THIRD_PARTY_LICENSES', 'SECURITY.md']:
     copy_notice(root / name, destination / name)
 resolved = root / 'Dynamac.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved'
 pins = json.loads(resolved.read_text())['pins']
-checkouts = root / 'build/DerivedData.noindex/SourcePackages/checkouts'
-if not checkouts.is_dir():
-    checkouts = root / 'build/DerivedData/SourcePackages/checkouts'
+# Xcode puts packages beside its Build folder, wherever DerivedData is; the repo paths cover manual runs.
+build_dir = os.environ.get('BUILD_DIR')
+candidates = [parent / 'SourcePackages/checkouts' for parent in Path(build_dir).parents] if build_dir else []
+candidates += [root / 'build' / name / 'SourcePackages/checkouts' for name in ('DerivedData.noindex', 'DerivedData')]
+checkouts = next((path for path in candidates if path.is_dir()), None)
+if checkouts is None:
+    sys.exit('Swift package checkouts not found. Build once in Xcode, then retry.')
 lookup = {p.name.lower(): p for p in checkouts.iterdir() if p.is_dir()}
 manifest = []
 for pin in pins:
@@ -42,4 +47,4 @@ if node.is_dir():
             target = destination / 'Node' / path.relative_to(node)
             target.parent.mkdir(parents=True, exist_ok=True)
             copy_notice(path, target)
-print('Bundled GPL, upstream and ' + str(len(manifest)) + ' Swift dependency notices.')
+print('Bundled project notices and ' + str(len(manifest)) + ' Swift dependency licenses.')
