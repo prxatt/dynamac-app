@@ -15,7 +15,7 @@ final class FullscreenMediaDetector: ObservableObject {
 
     private init() {
         watcher = Task { [weak self] in
-            let changes = FullScreenMonitor.shared.spaceChanges()
+            let changes = await FullScreenMonitor.shared.spaceChanges()
             for await spaces in changes {
                 if Task.isCancelled { break }
                 let snapshot = spaces.compactMap { space -> (display: String, apps: [String])? in
