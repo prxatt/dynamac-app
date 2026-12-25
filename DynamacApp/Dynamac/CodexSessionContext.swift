@@ -92,7 +92,7 @@ enum CodexSessionContext {
         if start > 0, !lines.isEmpty { lines.removeFirst() } // discard partial first record
         // Ignore unfinished records while Codex is appending to the log.
         if tail.last != 10, !lines.isEmpty { lines.removeLast() }
-        return parse(lines.map(Data.init), now: now)
+        return parse(lines, now: now)
     }
 
     static func parse(_ lines: [Data], now: Date) -> Reading? {
