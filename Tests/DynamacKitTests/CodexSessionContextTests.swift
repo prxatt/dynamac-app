@@ -70,7 +70,7 @@ final class CodexSessionContextTests: XCTestCase {
     func testExactSessionAndWorkspaceProduceBoundedTelemetryPayload() throws {
         try fixture { root in
             _ = try log(root)
-            let raw = CodexSessionContext.enrich(try status(), sessionsRoot: root, now: now)
+            let raw = CodexSessionContext.enrich(try status(), sessionsRoot: root, now: now, locationTTL: 0)
             let entry = try XCTUnwrap(AgentStatusPayload.decode(raw)?.agents["Codex::\(id)"])
             XCTAssertEqual(entry.resolvedPercent, 40)
             XCTAssertEqual(entry.resolvedLabel, "60 tokens left")
@@ -86,7 +86,7 @@ final class CodexSessionContextTests: XCTestCase {
             for raw in [try status(session: workspace), try status(session: other), try status(age: 121),
                         try status(extra: ["usagePercent": 25]), try status(extra: ["usageLabel": "Weekly quota 25%"]),
                         try status(extra: ["usage_percent": 25])] {
-                let output = CodexSessionContext.enrich(raw, sessionsRoot: root, now: now)
+                let output = CodexSessionContext.enrich(raw, sessionsRoot: root, now: now, locationTTL: 0)
                 let entry = try XCTUnwrap(AgentStatusPayload.decode(output)?.agents.values.first)
                 XCTAssertNil(entry.usageSource)
             }
@@ -96,9 +96,9 @@ final class CodexSessionContextTests: XCTestCase {
     func testFilenameAloneCannotClaimAThreadOrAnotherWorkspace() throws {
         try fixture { root in
             _ = try log(root, metaID: other)
-            XCTAssertNil(AgentStatusPayload.decode(CodexSessionContext.enrich(try status(), sessionsRoot: root, now: now))?.agents.values.first?.usageSource)
+            XCTAssertNil(AgentStatusPayload.decode(CodexSessionContext.enrich(try status(), sessionsRoot: root, now: now, locationTTL: 0))?.agents.values.first?.usageSource)
             _ = try log(root, cwd: "/tmp/another-project")
-            XCTAssertNil(AgentStatusPayload.decode(CodexSessionContext.enrich(try status(), sessionsRoot: root, now: now))?.agents.values.first?.usageSource)
+            XCTAssertNil(AgentStatusPayload.decode(CodexSessionContext.enrich(try status(), sessionsRoot: root, now: now, locationTTL: 0))?.agents.values.first?.usageSource)
         }
     }
 
@@ -106,10 +106,10 @@ final class CodexSessionContextTests: XCTestCase {
         try fixture { root in
             _ = try log(root, modified: now.addingTimeInterval(-20))
             _ = try log(root, suffix: "_resume", records: [try token(used: 20)], modified: now)
-            let current = CodexSessionContext.enrich(try status(), sessionsRoot: root, now: now)
+            let current = CodexSessionContext.enrich(try status(), sessionsRoot: root, now: now, locationTTL: 0)
             XCTAssertEqual(AgentStatusPayload.decode(current)?.agents.values.first?.resolvedPercent, 20)
             _ = try log(root, suffix: "_resume", records: [], modified: now)
-            let empty = CodexSessionContext.enrich(try status(), sessionsRoot: root, now: now)
+            let empty = CodexSessionContext.enrich(try status(), sessionsRoot: root, now: now, locationTTL: 0)
             XCTAssertNil(AgentStatusPayload.decode(empty)?.agents.values.first?.usageSource)
         }
     }
@@ -118,11 +118,11 @@ final class CodexSessionContextTests: XCTestCase {
         try fixture { root in
             let first = try log(root, modified: now)
             _ = try log(root, suffix: "_resume", modified: now)
-            XCTAssertNil(AgentStatusPayload.decode(CodexSessionContext.enrich(try status(), sessionsRoot: root, now: now))?.agents.values.first?.usageSource)
+            XCTAssertNil(AgentStatusPayload.decode(CodexSessionContext.enrich(try status(), sessionsRoot: root, now: now, locationTTL: 0))?.agents.values.first?.usageSource)
             try FileManager.default.removeItem(at: first)
             try FileManager.default.createSymbolicLink(at: first, withDestinationURL: root.appendingPathComponent("missing"))
             // The regular resume is still independently valid; a symlink cannot supply its data.
-            XCTAssertEqual(AgentStatusPayload.decode(CodexSessionContext.enrich(try status(), sessionsRoot: root, now: now))?.agents.values.first?.resolvedPercent, 40)
+            XCTAssertEqual(AgentStatusPayload.decode(CodexSessionContext.enrich(try status(), sessionsRoot: root, now: now, locationTTL: 0))?.agents.values.first?.resolvedPercent, 40)
         }
     }
 }

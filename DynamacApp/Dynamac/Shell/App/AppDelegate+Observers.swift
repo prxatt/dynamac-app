@@ -16,6 +16,10 @@ extension AppDelegate {
         observe(NSApplication.didBecomeActiveNotification) { delegate in
             delegate.applicationDidBecomeActiveRefreshMusic()
         }
+        // Dynamac has no windows of its own to hide; if something hides the app, the notch must come back.
+        observe(NSApplication.didHideNotification) { _ in
+            DispatchQueue.main.async { NSApp.unhide(nil) }
+        }
         observe(NSApplication.didChangeScreenParametersNotification) { delegate in
             delegate.screenConfigurationDidChange()
         }

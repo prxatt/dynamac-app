@@ -1,60 +1,42 @@
 import SwiftUI
 
-/// "Give Now Playing the whole card": a small window whose right pane (the agents) is shaded, with a chevron
-/// pointing into it. On hover the pane narrows toward the edge and the chevron follows, previewing the fold.
-struct AgentsPaneGlyph: View {
-    /// 0 is the resting split; 1 is the pane folded to a sliver.
-    var fold: CGFloat = 0
-    var lineWidth: CGFloat = 1.1
-
-    var body: some View {
-        Canvas { context, size in
-            let inset = lineWidth / 2
-            let frame = CGRect(x: inset, y: inset, width: size.width - lineWidth, height: size.height - lineWidth)
-            let outline = Path(roundedRect: frame, cornerRadius: size.height * 0.3, style: .continuous)
-            let ink = Color.primary
-
-            // Agents pane: a shaded slab on the right that narrows as it folds.
-            let paneStart = frame.minX + frame.width * (0.62 + 0.26 * fold)
-            var pane = context
-            pane.clip(to: outline)
-            pane.fill(Path(CGRect(x: paneStart, y: frame.minY, width: frame.maxX - paneStart + inset, height: frame.height)),
-                      with: .color(ink.opacity(0.28)))
-
-            context.stroke(outline, with: .color(ink.opacity(0.9)), lineWidth: lineWidth)
-
-            // Chevron into the pane, easing right as it folds.
-            let cx = paneStart + (frame.maxX - paneStart) / 2 + fold * 0.6
-            let cy = frame.midY
-            var chevron = Path()
-            chevron.move(to: CGPoint(x: cx - 1.3, y: cy - 2.1))
-            chevron.addLine(to: CGPoint(x: cx + 0.9, y: cy))
-            chevron.addLine(to: CGPoint(x: cx - 1.3, y: cy + 2.1))
-            context.stroke(chevron, with: .color(ink), style: StrokeStyle(lineWidth: lineWidth, lineCap: .round, lineJoin: .round))
-        }
-        .aspectRatio(14.0 / 10.0, contentMode: .fit)
-        .accessibilityHidden(true)
-    }
-}
-
-/// The button around it: a quiet hover plate and a press dip.
+/// "Fold the agents panel away": a small glass disc with an arrow driving into an edge. The panel lives on the
+/// right of the card and folds into the orbs beside Settings, so the arrow points right, to the edge.
+/// Hover brightens the disc and nudges the arrow; a press dips it. Quiet at rest, clear on approach.
 struct AgentsPaneButton: View {
     let action: () -> Void
     @State private var hovering = false
+    @State private var nudge = 0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.colorScheme) private var scheme
 
     var body: some View {
         Button(action: action) {
-            AgentsPaneGlyph(fold: hovering ? 0.8 : 0)
-                .frame(width: 14, height: 10)
-                .frame(width: 24, height: 22)
-                .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(.primary.opacity(hovering ? 0.12 : 0)))
+            Image(systemName: "arrow.right.to.line.compact")
+                .font(.system(size: 11, weight: .semibold))
+                .symbolEffect(.bounce.up.byLayer, options: .nonRepeating, value: nudge)
+                .offset(x: hovering && !reduceMotion ? 1.5 : 0)
+                .foregroundStyle(.primary.opacity(hovering ? 1 : 0.72))
+                .frame(width: 26, height: 26)
+                .background {
+                    Circle().fill(.primary.opacity(hovering ? 0.16 : 0.07))
+                }
+                .overlay {
+                    Circle().strokeBorder(
+                        LinearGradient(colors: [.white.opacity(scheme == .dark ? 0.34 : 0.7), .white.opacity(0.04)],
+                                       startPoint: .top, endPoint: .bottom),
+                        lineWidth: 0.7)
+                }
+                .shadow(color: .black.opacity(hovering ? 0.28 : 0.14), radius: hovering ? 5 : 2.5, y: hovering ? 2 : 1)
+                .scaleEffect(hovering && !reduceMotion ? 1.07 : 1)
+                .contentShape(Circle())
         }
-        .buttonStyle(DynamacPressStyle(scale: 0.92))
+        .buttonStyle(DynamacPressStyle(scale: 0.9))
         .onHover { inside in
-            withAnimation(reduceMotion ? nil : .spring(response: 0.3, dampingFraction: 0.8)) { hovering = inside }
+            withAnimation(reduceMotion ? nil : .spring(response: 0.28, dampingFraction: 0.72)) { hovering = inside }
+            if inside { nudge += 1 }
         }
-        .accessibilityLabel("Show Now Playing only")
-        .help("Give Now Playing the whole card. Agents move beside Settings.")
+        .accessibilityLabel("Fold agents away")
+        .help("Fold the agents into orbs beside Settings. Click an orb to bring them back.")
     }
 }

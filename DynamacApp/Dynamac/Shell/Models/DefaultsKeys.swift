@@ -13,7 +13,7 @@ import Foundation
 
 extension Defaults.Keys {
     // MARK: General
-    static let menubarIcon = Key<Bool>("menubarIcon", default: true)
+    static let menubarIcon = Key<Bool>("menubarIcon", default: false)
     static let showOnAllDisplays = Key<Bool>("showOnAllDisplays", default: false)
     static let automaticallySwitchDisplay = Key<Bool>("automaticallySwitchDisplay", default: true)
     static let releaseName = Key<String>("releaseName", default: DynamacBrand.releaseName)
@@ -70,7 +70,9 @@ extension Defaults.Keys {
     static let showShuffleAndRepeat = Key<Bool>("showShuffleAndRepeat", default: false)
     static let enableLyrics = Key<Bool>("enableLyrics", default: false)
     static let lyricsOfferHidden = Key<Bool>("lyricsOfferHidden", default: false)
-    static let nowPlayingOnly = Key<Bool>("nowPlayingOnly", default: false)
+    static let nowPlayingOnly = Key<Bool>("nowPlayingOnly", default: true)
+    /// Keeps the agents panel open beside Now Playing whenever an agent app is running.
+    static let agentsAlwaysVisible = Key<Bool>("agentsAlwaysVisible", default: false)
     static let musicControlSlots = Key<[MusicControlButton]>(
         "musicControlSlots",
         default: MusicControlButton.defaultLayout

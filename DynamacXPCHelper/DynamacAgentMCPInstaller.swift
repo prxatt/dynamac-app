@@ -69,6 +69,7 @@ enum DynamacAgentMCPInstaller {
             let wroteClaude = try mergeClaudeConfig(statusFilePath: statusFilePath)
             let wroteCodex = try mergeCodexConfig(statusFilePath: statusFilePath)
             try installCursorRule()
+            let wroteClaudeCode = try mergeClaudeCodeSettings()
 
             var targets = ["Cursor", "Claude"]
             if FileManager.default.fileExists(atPath: codexConfigURL.path)
@@ -77,7 +78,7 @@ enum DynamacAgentMCPInstaller {
                 targets.append("Codex / ChatGPT")
             }
 
-            let configChanged = wroteCursor || wroteClaude || wroteCodex
+            let configChanged = wroteCursor || wroteClaude || wroteCodex || wroteClaudeCode
             if configChanged {
                 return Result(
                     success: true,
@@ -255,6 +256,54 @@ enum DynamacAgentMCPInstaller {
         return true
     }
 
+    /// Claude Code reports work, needs-you, finish and plan limits through hooks and its status line. They run
+    /// through the stable launcher, which finds Node when the hook fires, so a moved or removed Node cannot
+    /// silently stop them (a hard-coded Node path did exactly that). Only our own entries are touched, and a
+    /// settings file that cannot be parsed is left alone.
+    @discardableResult
+    private static func mergeClaudeCodeSettings() throws -> Bool {
+        let url = home.appendingPathComponent(".claude/settings.json")
+        var root: [String: Any] = [:]
+        if FileManager.default.fileExists(atPath: url.path) {
+            guard let existing = readJSONObject(at: url) else { return false }
+            root = existing
+        }
+        let launcher = stableLauncherURL.path
+        let hookCommand = "\(launcher) claude-code-hook.mjs"
+        var changed = false
+        var hooks = root["hooks"] as? [String: Any] ?? [:]
+        for event in ["UserPromptSubmit", "PreToolUse", "PostToolUse", "Notification", "Stop", "SessionEnd"] {
+            var groups = hooks[event] as? [[String: Any]] ?? []
+            var found = false
+            for g in groups.indices {
+                var inner = groups[g]["hooks"] as? [[String: Any]] ?? []
+                for h in inner.indices {
+                    guard let command = inner[h]["command"] as? String, command.contains("claude-code-hook.mjs") else { continue }
+                    found = true
+                    if command != hookCommand { inner[h]["command"] = hookCommand; changed = true }
+                }
+                groups[g]["hooks"] = inner
+            }
+            if !found {
+                groups.append(["hooks": [["type": "command", "command": hookCommand]]])
+                changed = true
+            }
+            hooks[event] = groups
+        }
+        root["hooks"] = hooks
+        let statusCommand = "\(launcher) claude-code-statusline.mjs"
+        let current = (root["statusLine"] as? [String: Any])?["command"] as? String
+        if current == nil || current!.contains("claude-code-statusline.mjs") {
+            if current != statusCommand {
+                root["statusLine"] = ["type": "command", "command": statusCommand]
+                changed = true
+            }
+        }
+        guard changed else { return false }
+        try writeJSONObject(root, to: url)
+        return true
+    }
+
     /// ChatGPT desktop / Codex reads `~/.codex/config.toml` `[mcp_servers.*]`.
     @discardableResult
     private static func mergeCodexConfig(statusFilePath: String) throws -> Bool {
@@ -403,7 +452,7 @@ enum DynamacAgentMCPInstaller {
 
     private static func writeJSONObject(_ object: [String: Any], to url: URL) throws {
         try fmCreateDir(url.deletingLastPathComponent())
-        let data = try JSONSerialization.data(withJSONObject: object, options: [.prettyPrinted, .sortedKeys])
+        let data = try JSONSerialization.data(withJSONObject: object, options: [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes])
         try data.write(to: url, options: .atomic)
     }
 

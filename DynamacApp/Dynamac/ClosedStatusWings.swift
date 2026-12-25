@@ -41,7 +41,7 @@ struct ClosedStatusWings: View {
     @MainActor
     static func content(agents: AgentsStatusBoard, board: IntentPlanBoard, eventCue: Bool, minuteTick: Date = Date(),
                         detailCue: ClosedStatusPolicy.DetailCue? = nil, shelfCount: Int? = nil) -> ClosedStatusPolicy.Content {
-        let inputs = agents.displayAgents.map { snap in
+        let inputs = agents.orbAgents.map { snap in
             ClosedStatusPolicy.AgentInput(id: snap.id, needsYou: snap.state == .needsYou,
                                           working: snap.state == .thinking, unread: agents.hasUnviewedCompletion(for: snap))
         }
@@ -252,7 +252,7 @@ struct HeaderAgentOrbs: View {
     @ObservedObject private var coordinator = DynamacViewCoordinator.shared
 
     var body: some View {
-        let rows = Array(agents.displayAgents.prefix(3))
+        let rows = Array(agents.orbAgents.prefix(3))
         if !rows.isEmpty {
             HStack(spacing: -3) {
                 ForEach(rows, id: \.id) { snap in

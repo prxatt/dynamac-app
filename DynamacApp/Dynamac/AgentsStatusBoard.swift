@@ -5,6 +5,7 @@
 
 import AppKit
 import Foundation
+import os
 import Defaults
 
 enum AgentTool: String, CaseIterable, Identifiable, Codable, Sendable {
@@ -194,6 +195,8 @@ final class AgentsStatusBoard: ObservableObject {
     @Published private(set) var usageByTool: [AgentTool: AgentTokenUsage] = [:]
 
     private var runningApps: [AgentTool: NSRunningApplication] = [:]
+    /// What each agent's own session file says about a turn in progress. The strongest signal that it is working.
+    private var transcriptReadings: [AgentTool: [AgentTranscriptActivity.Reading]] = [:]
     private var refreshInFlight = false
     private var trustObserver: NSObjectProtocol?
     private var timer: Timer?
@@ -201,6 +204,7 @@ final class AgentsStatusBoard: ObservableObject {
     private var terminationObserver: NSObjectProtocol?
     private var wakeObserver: NSObjectProtocol?
     private var lastPublishedSignature = ""
+    private var lastSummary = ""
     private var lastPublishAt: Date = .distantPast
 
     private let minPublishInterval: TimeInterval = 20
@@ -313,10 +317,22 @@ final class AgentsStatusBoard: ObservableObject {
             if previous != self.completionLedger.events || viewed != self.completionLedger.acknowledged {
                 self.completionRevision &+= 1
             }
+            let running = NSWorkspace.shared.runningApplications
+            let tools = AgentTool.allCases.filter { tool in running.contains { tool.matches(app: $0) } }
+            self.transcriptReadings = await Self.readTranscripts(for: tools)
             _ = await DynamacAccessibilityMonitor.shared.refreshWindows()
             syncAccessibilityTrust()
             await self.applyRefresh(front: NSWorkspace.shared.frontmostApplication)
         }
+    }
+
+    /// The app is sandboxed and cannot see the agents' session folders, so its helper reads them.
+    private static func readTranscripts(for tools: [AgentTool]) async -> [AgentTool: [AgentTranscriptActivity.Reading]] {
+        func kind(_ tool: AgentTool) -> AgentTranscriptActivity.Kind { tool == .claude ? .claude : tool == .codex ? .codex : .cursor }
+        let kinds = tools.map(kind)
+        guard !kinds.isEmpty else { return [:] }
+        let readings = await XPCHelperClient.shared.readAgentTranscripts(kinds) ?? [:]
+        return Dictionary(uniqueKeysWithValues: tools.compactMap { tool in readings[kind(tool)].map { (tool, $0) } })
     }
 
     private func applyRefresh(front: NSRunningApplication?) async {
@@ -344,6 +360,13 @@ final class AgentsStatusBoard: ObservableObject {
             recentCompletion = nil
         }
 
+        let summary = next.map { "\($0.tool.rawValue)=\($0.state.label)" }.joined(separator: ",")
+            + " live=" + transcriptReadings.map { "\($0.key.rawValue):\($0.value.filter(\.isLive).count)/\($0.value.count)" }.joined(separator: ",")
+            + " ax=\(accessibilityTrusted) display=\(displayAgents.count)"
+        if summary != lastSummary {
+            lastSummary = summary
+            Logger(subsystem: "com.dynamac.app", category: "agents").debug("agents \(summary, privacy: .public)")
+        }
         if next != snapshots {
             snapshots = next
             let need = next.first(where: { $0.state == .needsYou })?.tool.rawValue
@@ -482,19 +505,28 @@ final class AgentsStatusBoard: ObservableObject {
             return nil
         }()
 
-        if session == nil, work == nil { work = contextLabel ?? hint.workTitle }
+        if session == nil, work == nil { work = contextLabel ?? hint.workTitle ?? transcriptReadings[tool]?.first(where: \.isLive)?.project }
 
         if let current = work, !current.isEmpty {
             work = Self.stripFilePrefix(from: current)
         }
 
-        // Per-session reports take precedence over tool-wide inferred activity.
+        // Per-session reports take precedence over tool-wide inferred activity. A session's own file speaks only
+        // for that session: another chat running must never make this one look busy.
+        let readings = transcriptReadings[tool] ?? []
+        let transcript: (live: Bool, finished: Bool) = {
+            guard let session else { return (readings.contains(where: \.isLive), false) }
+            guard let match = readings.first(where: { !$0.sessionID.isEmpty && session.storageKey.localizedCaseInsensitiveContains($0.sessionID) }) else { return (false, false) }
+            return (match.isLive, !match.isLive)
+        }()
         let activityHint = hint.isLive
         let state = AgentLifecyclePolicy.resolve(
             reportedLive: session?.isLive,
             reportedState: session?.reportedState,
             updatedAt: session?.updatedAt,
-            activityHint: activityHint
+            activityHint: activityHint,
+            transcriptLive: transcript.live,
+            transcriptFinished: transcript.finished
         )
 
         let displayLabel = session?.sessionLabel ?? contextLabel
@@ -550,6 +582,22 @@ final class AgentsStatusBoard: ObservableObject {
 
     /// Fixed tool order — never shuffle on click.
     private static let displayOrder: [AgentTool] = [.cursor, .claude, .codex]
+
+    /// What the orbs show: one per app, unless several chats of that app are busy at once, then one per busy chat.
+    /// A quiet app with five old chats is still one orb. The panel lists every chat.
+    var orbAgents: [AgentStatusSnapshot] {
+        let rows = displayAgents
+        var seen: [AgentTool] = []
+        for row in rows where !seen.contains(row.tool) { seen.append(row.tool) }
+        return seen.flatMap { tool -> [AgentStatusSnapshot] in
+            let mine = rows.filter { $0.tool == tool }
+            let busy = mine.filter { $0.state == .thinking || $0.state == .needsYou }
+            if busy.count >= 2 { return busy }
+            let best = mine.first { $0.state == .needsYou } ?? mine.first { $0.state == .thinking }
+                ?? mine.first { hasUnviewedCompletion(for: $0) } ?? mine.first
+            return best.map { [$0] } ?? []
+        }
+    }
 
     var displayAgents: [AgentStatusSnapshot] {
         snapshots

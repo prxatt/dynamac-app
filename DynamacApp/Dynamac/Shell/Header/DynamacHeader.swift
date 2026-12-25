@@ -12,7 +12,9 @@ struct DynamacHeader: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     @Default(.showMirror) private var showMirror
-    @Default(.nowPlayingOnly) private var nowPlayingOnly
+    @Default(.nowPlayingOnly) private var foldedAgents
+    @Default(.agentsAlwaysVisible) private var agentsAlwaysVisible
+    private var nowPlayingOnly: Bool { foldedAgents && !agentsAlwaysVisible }
     @Default(.settingsIconInNotch) private var settingsIconInNotch
     @Default(.showBatteryIndicator) private var showBatteryIndicator
     @Default(.showOpenNotchHUD) private var showOpenNotchHUD

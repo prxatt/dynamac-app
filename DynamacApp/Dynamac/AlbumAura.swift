@@ -29,6 +29,7 @@ struct AlbumAura: View {
 
     @State private var layers: [Layer] = []
     @State private var pending: Task<Void, Never>?
+    @State private var pruning: Task<Void, Never>?
 
     private var key: String {
         seed + "\u{1F}" + String(Int(duration)) + "\u{1F}" + palette.map { color in
@@ -38,7 +39,7 @@ struct AlbumAura: View {
     }
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1 / 20, paused: !animated || reduceMotion || !playing)) { clock in
+        TimelineView(.animation(minimumInterval: detail == 0 ? 1 / 24 : 1 / 20, paused: !animated || reduceMotion || !playing)) { clock in
             let moving = animated && !reduceMotion
             let seconds = moving ? clock.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 3600) : 0
             ZStack {
@@ -66,11 +67,17 @@ struct AlbumAura: View {
     private func swapIn() {
         let next = Layer(look: AuraLook.make(palette: palette, seed: seed, duration: duration))
         layers.append(next)
-        // The outgoing silk is dropped once the dissolve has finished, so two shaders run only briefly.
+        // Layers older than the newest are dropped once the dissolve has finished, so two shaders run only briefly.
+        // Skipping songs quickly starts several dissolves; only the latest cleanup may run, and it only removes
+        // what is older than its own layer, so the picture can never end up empty.
         let keep = next.id
-        Task {
+        pruning?.cancel()
+        pruning = Task {
             try? await Task.sleep(for: .seconds(2.0))
-            layers.removeAll { $0.id != keep }
+            guard !Task.isCancelled else { return }
+            if let index = layers.firstIndex(where: { $0.id == keep }), index > 0 {
+                layers.removeSubrange(0..<index)
+            }
         }
     }
 

@@ -23,7 +23,7 @@ struct EverydaySettings: View {
                     }
                     Divider()
                     Defaults.Toggle(key: .menubarIcon) {
-                        settingLabel("Menu bar icon", detail: "Another way to reach DynaMac.", icon: "menubar.rectangle", color: DynamacPalette.cobalt)
+                        settingLabel("Menu bar icon", detail: "Another way to reach DynaMac. When it is off, open DynaMac again from Spotlight or Finder to get Settings.", icon: "menubar.rectangle", color: DynamacPalette.cobalt)
                     }
                 }
                 SettingsCard {

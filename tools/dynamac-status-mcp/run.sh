@@ -39,4 +39,7 @@ if [[ -z "$NODE" ]]; then
   exit 1
 fi
 
-exec "$NODE" "$DIR/index.mjs"
+# With a script name (a Claude Code hook or status line) run that script; with none, the MCP server.
+SCRIPT="${1:-index.mjs}"
+[[ $# -gt 0 ]] && shift
+exec "$NODE" "$DIR/$SCRIPT" "$@"

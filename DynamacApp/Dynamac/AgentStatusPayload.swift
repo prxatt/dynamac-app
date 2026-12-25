@@ -90,9 +90,26 @@ enum AgentStatusFreshness {
 }
 
 enum AgentLifecyclePolicy {
+    /// `transcriptLive` is the agent's own session file saying a turn is in progress. It is ground truth for
+    /// "working", so it beats a stale or idle report, but never hides a request for the user's attention.
+    /// `transcriptFinished` is the same file saying the turn is over.
     static func resolve(
         reportedLive: Bool?, reportedState: AgentReportedState? = nil,
-        updatedAt: Date?, activityHint: Bool, now: Date = Date()
+        updatedAt: Date?, activityHint: Bool, transcriptLive: Bool = false, transcriptFinished: Bool = false,
+        now: Date = Date()
+    ) -> AgentRunState {
+        let base = resolveReported(reportedLive: reportedLive, reportedState: reportedState,
+                                   updatedAt: updatedAt, activityHint: activityHint, now: now)
+        if transcriptLive && base != .needsYou { return .thinking }
+        // The agent's own file says the turn ended (an interrupted turn sends no Stop report), so a report that
+        // still says working is stale, not live.
+        if transcriptFinished && base == .thinking && reportedState != nil { return .idle }
+        return base
+    }
+
+    private static func resolveReported(
+        reportedLive: Bool?, reportedState: AgentReportedState?,
+        updatedAt: Date?, activityHint: Bool, now: Date
     ) -> AgentRunState {
         if let updatedAt {
             // A confirmed finish remains idle; only ongoing work needs a heartbeat.

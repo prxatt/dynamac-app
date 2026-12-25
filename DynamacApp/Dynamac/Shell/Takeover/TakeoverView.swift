@@ -206,9 +206,7 @@ struct TakeoverView: View {
                     Image(systemName: "text.quote").font(.system(size: 15, weight: .semibold))
                 }
             }
-            TakeoverIconButton(label: "Back to the notch (Esc)", action: onClose) { hovering in
-                TakeoverGlyph(closing: true, hovering: hovering)
-            }
+            TakeoverNotchButton(action: onClose)
         }
         .opacity(controlsVisible ? 1 : 0.0)
         .animation(reduceMotion ? nil : .smooth(duration: 0.35), value: controlsVisible)

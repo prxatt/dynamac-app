@@ -25,9 +25,9 @@ struct HomeAgentsTasksPanel: View {
     @State private var copiedTool: AgentTool?
     /// Local mirror so the banner clears even if ObservedObject misses a publish.
     @State private var axTrusted = false
-    @State private var showOptions = false
     @State private var hoveredTool: AgentTool?
-    @State private var accountUsage = CodexAccountUsagePayload(status: .loading)
+    /// Starts from the last good reading, so the meters are there the moment the panel opens and refresh in place.
+    @State private var accountUsage = CodexUsageMemory.last ?? CodexAccountUsagePayload(status: .loading)
 
     private var accountUsageActive: Bool {
         vm.notchState == .open && coordinator.currentView == .home && visibleTools.contains(.codex)
@@ -93,6 +93,8 @@ struct HomeAgentsTasksPanel: View {
                 agentList
             }
 
+            if !disconnectedVisibleTools.isEmpty { connectionCards }
+
             if let mcpSetupMessage {
                 Text(mcpSetupMessage)
                     .font(.system(size: 10, weight: .medium, design: .rounded))
@@ -154,6 +156,7 @@ struct HomeAgentsTasksPanel: View {
                 guard !Task.isCancelled else { return }
                 // A slow or failed read never replaces a good one: the meters update in place, they do not blink.
                 if next.isDisplayable() || next.status == .signInRequired || !accountUsage.isDisplayable() { accountUsage = next }
+                if next.isDisplayable() { CodexUsageMemory.last = next }
                 do { try await Task.sleep(for: .seconds(2)) } catch { return }
             }
         }
@@ -162,39 +165,17 @@ struct HomeAgentsTasksPanel: View {
     // MARK: - Header / filters
 
     @Default(.nowPlayingOnly) private var nowPlayingOnly
+    @Default(.agentsAlwaysVisible) private var agentsAlwaysVisible
 
     /// Hide this panel so Now Playing fills the card; the agents shrink to orbs beside Settings.
     private var nowPlayingOnlyButton: some View {
         AgentsPaneButton { withAnimation(.smooth(duration: 0.3)) { nowPlayingOnly = true } }
     }
 
-    /// Two small controls beside the agents: give Now Playing the whole card, and the filters.
+    /// One control beside the agents: give Now Playing the whole card. Filters live in Settings.
     private var optionsButton: some View {
-        HStack(spacing: 2) {
-            nowPlayingOnlyButton
-            filtersButton
-        }
+        Group { if !agentsAlwaysVisible { nowPlayingOnlyButton } }
     }
-    private var filtersButton: some View {
-        Button { showOptions = true } label: {
-            Image(systemName: "slider.horizontal.3")
-                .font(.system(size: 11, weight: .medium))
-                .frame(width: 24, height: 24)
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel("Agent filters and connections")
-        .popover(isPresented: $showOptions) {
-            VStack(alignment: .leading, spacing: 12) {
-                Text("Agents").font(.headline)
-                agentFilterChips
-                if !disconnectedVisibleTools.isEmpty { connectionCards }
-                Text("Click an orb for context.")
-                    .font(.system(size: 11)).foregroundStyle(.secondary)
-            }
-            .padding(16).frame(width: 290)
-        }
-    }
-
     private var headerRow: some View {
         HStack(spacing: 5) {
             if !axTrusted && axMonitor.canRequestAccessibility {
@@ -331,10 +312,8 @@ struct HomeAgentsTasksPanel: View {
                         }
                         VStack(alignment: .leading, spacing: 4) {
                             HStack(alignment: .firstTextBaseline, spacing: 6) {
-                                Button { agents.bringToFront(tool) } label: { Text(tool.rawValue) }
-                                    .buttonStyle(.plain)
+                                Text(tool.rawValue)
                                     .font(.system(size: 12, weight: .semibold))
-                                    .accessibilityLabel("Open \(tool.rawValue)")
                                 Spacer(minLength: 0)
                                 Text(agents.hasUnviewedCompletion(for: snap) && snap.state != .thinking ? "Result ready" : snap.state.label)
                                     .font(.system(size: 10, weight: .medium))
@@ -346,6 +325,13 @@ struct HomeAgentsTasksPanel: View {
                                 .foregroundStyle(DynamacChrome.secondaryLabel(for: glassStyle))
                                 .frame(maxWidth: .infinity, alignment: .leading)
                         }
+                        // The whole text block opens the agent: its app comes forward, on this chat when it can.
+                        .contentShape(Rectangle())
+                        .onTapGesture { AgentSessionOpener.open(snap) }
+                        .accessibilityElement(children: .combine)
+                        .accessibilityAddTraits(.isButton)
+                        .accessibilityHint("Opens \(tool.rawValue)")
+                        .help("Open \(tool.rawValue)")
                     }
                     .foregroundStyle(DynamacChrome.primaryLabel(for: glassStyle))
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
@@ -408,7 +394,7 @@ struct HomeAgentsTasksPanel: View {
         return VStack(alignment: .leading, spacing: 1) {
             ForEach(Array(sessions.enumerated()), id: \.element.id) { _, session in
                 let isSelected = session.id == snap.id
-                Button { selectContext(session) } label: {
+                Button { selectContext(session); AgentSessionOpener.open(session) } label: {
                     HStack(spacing: 8) {
                         AgentStateGlyph(kind: glyphKind(session))
                         Text(DynamacTextSanitize.truncateAtWordBoundary(taskText(session), maxChars: 30, ellipsis: true))
@@ -416,6 +402,8 @@ struct HomeAgentsTasksPanel: View {
                         Spacer(minLength: 4)
                         Text(agoText(session)).font(.system(size: 10, weight: .medium, design: .monospaced))
                             .foregroundStyle(DynamacChrome.secondaryLabel(for: glassStyle))
+                        Image(systemName: "arrow.up.forward.app").font(.system(size: 10, weight: .semibold))
+                            .foregroundStyle(DynamacChrome.secondaryLabel(for: glassStyle)).opacity(isSelected ? 0.9 : 0.5)
                     }
                     .padding(.vertical, 4).padding(.horizontal, 6)
                     .background(RoundedRectangle(cornerRadius: 5, style: .continuous)
@@ -426,6 +414,8 @@ struct HomeAgentsTasksPanel: View {
                 .foregroundStyle(DynamacChrome.primaryLabel(for: glassStyle))
                 .accessibilityLabel("\(taskText(session)), \(stateText(session)), \(agoText(session))")
                 .accessibilityAddTraits(isSelected ? .isSelected : [])
+                .accessibilityHint("Opens this chat in \(session.tool.rawValue)")
+                .help("Open this chat in \(session.tool.rawValue)")
             }
         }
     }
@@ -544,4 +534,12 @@ struct HomeAgentsTasksPanel: View {
             }
         }
     }
+}
+
+
+/// The last good Codex allowance reading. Reading it means starting a helper process, which takes a moment the
+/// first time; this lets the panel show something true straight away.
+@MainActor
+enum CodexUsageMemory {
+    static var last: CodexAccountUsagePayload?
 }

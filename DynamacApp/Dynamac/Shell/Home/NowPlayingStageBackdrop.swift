@@ -9,7 +9,9 @@ struct NowPlayingStageBackdrop: View {
     @ObservedObject private var agents = AgentsStatusBoard.shared
     @ObservedObject private var coordinator = DynamacViewCoordinator.shared
     @ObservedObject private var takeover = TakeoverController.shared
-    @Default(.nowPlayingOnly) private var nowPlayingOnly
+    @Default(.nowPlayingOnly) private var foldedAgents
+    @Default(.agentsAlwaysVisible) private var agentsAlwaysVisible
+    private var nowPlayingOnly: Bool { foldedAgents && !agentsAlwaysVisible }
     @Default(.playerColorTinting) private var colorTinting
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @Environment(\.accessibilityReduceMotion) private var reduceMotion

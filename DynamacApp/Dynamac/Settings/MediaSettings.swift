@@ -10,7 +10,7 @@ struct MediaSettings: View {
     @Default(.hideNotchOption) private var fullScreenBehavior
     @Default(.enableLyrics) private var lyrics
     @Default(.lyricsOfferHidden) private var lyricsOfferHidden
-    @Default(.nowPlayingOnly) private var nowPlayingOnly
+    @Default(.agentsAlwaysVisible) private var agentsAlwaysVisible
 
     private var nowPlayingDeprecated: Bool { MusicManager.shared.isNowPlayingDeprecated }
 
@@ -64,7 +64,7 @@ struct MediaSettings: View {
                 Divider()
                 SettingsToggleRow("Hide the “Show lyrics” suggestion on Now Playing", isOn: $lyricsOfferHidden)
                 Divider()
-                SettingsToggleRow("Now Playing only", detail: "Agents move beside Settings.", isOn: $nowPlayingOnly)
+                SettingsToggleRow("Always show agents", detail: "Keep the agents panel open beside Now Playing. Off: agents rest as orbs beside Settings until you click one.", isOn: $agentsAlwaysVisible)
             }
         }
         .onChange(of: controller) { NotificationCenter.default.post(name: .mediaControllerChanged, object: nil) }

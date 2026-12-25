@@ -213,6 +213,21 @@ final class XPCHelperClient: NSObject {
     }
 
     @MainActor
+    func readAgentTranscripts(_ kinds: [AgentTranscriptActivity.Kind]) async -> [AgentTranscriptActivity.Kind: [AgentTranscriptActivity.Reading]]? {
+        let json: String? = await readHelper(failure: nil, timeout: nil) { service, reply in
+            service.readAgentTranscriptActivity(kinds.map(\.rawValue)) { reply($0) }
+        }
+        return json.map(AgentTranscriptActivity.decode)
+    }
+
+    @MainActor
+    func openAgentLink(_ url: URL?, bundleID: String) async -> Bool {
+        await readHelper(failure: false, timeout: false) { service, reply in
+            service.openAgentLink(url?.absoluteString ?? "", bundleID: bundleID) { reply($0) }
+        }
+    }
+
+    @MainActor
     func readCodexAccountUsage() async -> CodexAccountUsagePayload {
         await readHelper(failure: .init(status: .unavailable), timeout: .init(status: .unavailable)) { service, reply in
             service.readCodexAccountUsage { json in

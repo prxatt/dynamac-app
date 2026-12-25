@@ -29,6 +29,12 @@ final class NotchClickThrough {
 
     private var entries: [ObjectIdentifier: Entry] = [:]
     private var pollTimer: Timer?
+    /// Seconds between pointer checks. Fast near the notch so hover feels instant; slow elsewhere, which is where
+    /// the pointer is nearly all day.
+    private var pollInterval: TimeInterval = NotchClickThrough.nearInterval
+    private static let nearInterval: TimeInterval = 1.0 / 30.0
+    private static let farInterval: TimeInterval = 1.0 / 6.0
+    private static let nearMargin: CGFloat = 90
     private var hoverOpenTask: Task<Void, Never>?
 
     private init() {}
@@ -110,10 +116,10 @@ final class NotchClickThrough {
 
     private func ensurePolling() {
         guard pollTimer == nil else { return }
-        let t = Timer.scheduledTimer(withTimeInterval: 1.0 / 30.0, repeats: true) { [weak self] _ in
+        let t = Timer.scheduledTimer(withTimeInterval: pollInterval, repeats: true) { [weak self] _ in
             Task { @MainActor in self?.updateAll() }
         }
-        t.tolerance = 0.01
+        t.tolerance = pollInterval * 0.25
         RunLoop.main.add(t, forMode: .common)
         pollTimer = t
     }
@@ -130,6 +136,16 @@ final class NotchClickThrough {
             update(entryID: id, mouse: mouse)
         }
         entries = entries.filter { $0.value.window != nil }
+        let near = entries.values.contains { entry in
+            guard let frame = entry.window?.frame else { return false }
+            return frame.insetBy(dx: -Self.nearMargin, dy: -Self.nearMargin).contains(mouse)
+        }
+        let wanted = near ? Self.nearInterval : Self.farInterval
+        if wanted != pollInterval, !entries.isEmpty {
+            pollInterval = wanted
+            stopPolling()
+            ensurePolling()
+        }
         if entries.isEmpty {
             stopPolling()
             hoverOpenTask?.cancel()

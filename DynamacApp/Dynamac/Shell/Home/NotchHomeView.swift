@@ -15,7 +15,9 @@ struct NotchHomeView: View {
     @ObservedObject private var webcamManager = WebcamManager.shared
     @ObservedObject private var takeover = TakeoverController.shared
     @Default(.dynamacGlassStyle) private var glassStyle
-    @Default(.nowPlayingOnly) private var nowPlayingOnly
+    @Default(.nowPlayingOnly) private var foldedAgents
+    @Default(.agentsAlwaysVisible) private var agentsAlwaysVisible
+    private var nowPlayingOnly: Bool { foldedAgents && !agentsAlwaysVisible }
     @Default(.playerColorTinting) private var colorTinting
     @Default(.showMirror) private var showMirror
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency

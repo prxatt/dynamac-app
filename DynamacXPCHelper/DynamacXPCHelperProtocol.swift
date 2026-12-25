@@ -24,5 +24,10 @@ import Foundation
     func installAgentMCP(_ bundledMCPDirectory: String, statusFilePath: String, with reply: @escaping (Bool, String) -> Void)
     func readAgentWindows(with reply: @escaping (String) -> Void)
     func readAgentStatusJSON(with reply: @escaping (String?) -> Void)
+    /// Whether each named agent (claude, codex, cursor) is mid-turn, from its own session file. JSON by tool.
+    func readAgentTranscriptActivity(_ kinds: [String], with reply: @escaping (String) -> Void)
     func readCodexAccountUsage(with reply: @escaping (String) -> Void)
+    /// Opens an agent app (and a chat link, when given) through Launch Services, the way Terminal's `open` does.
+    /// Only agent schemes and bundle ids are accepted. An empty url just brings the app forward.
+    func openAgentLink(_ url: String, bundleID: String, with reply: @escaping (Bool) -> Void)
 }

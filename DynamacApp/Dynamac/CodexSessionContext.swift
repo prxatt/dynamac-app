@@ -12,7 +12,15 @@ enum CodexSessionContext {
         var label: String { "\(capacity - used) tokens left" }
     }
 
-    static func enrich(_ json: String, sessionsRoot: URL, now: Date = Date()) -> String {
+    // The status file is read every couple of seconds. Finding a chat's file means walking the sessions tree and
+    // reading it means parsing up to a megabyte, so both are remembered until the file actually changes.
+    private static let lock = NSLock()
+    private nonisolated(unsafe) static var located: [String: (url: URL, at: Date)] = [:]
+    private nonisolated(unsafe) static var readings: [String: (stamp: String, reading: Reading?)] = [:]
+
+    /// `locationTTL` is how long a found file is trusted before the tree is walked again. A resumed chat starts a new
+    /// file, so it cannot be forever.
+    static func enrich(_ json: String, sessionsRoot: URL, now: Date = Date(), locationTTL: TimeInterval = 15) -> String {
         guard json.utf8.count <= 262_144,
               let data = json.data(using: .utf8),
               var root = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any],
@@ -32,9 +40,22 @@ enum CodexSessionContext {
         }
         guard !requests.isEmpty, requests.count <= 4 else { return json }
         let ids = Set(requests.map { $0.1 })
-        guard let files = locate(ids, root: sessionsRoot) else { return json }
+        lock.lock()
+        var files: [String: URL] = [:]
+        for id in ids {
+            if let hit = located[sessionsRoot.path + "|" + id], Date().timeIntervalSince(hit.at) < locationTTL,
+               FileManager.default.fileExists(atPath: hit.url.path) { files[id] = hit.url }
+        }
+        lock.unlock()
+        let missing = ids.subtracting(files.keys)
+        if !missing.isEmpty, let found = locate(missing, root: sessionsRoot) {
+            files.merge(found) { _, new in new }
+            lock.lock()
+            for (id, url) in found { located[sessionsRoot.path + "|" + id] = (url, Date()) }
+            lock.unlock()
+        }
         for (key, id, workspace) in requests {
-            guard let file = files[id], let reading = read(file, id: id, workspace: workspace, now: now),
+            guard let file = files[id], let reading = cachedReading(file, id: id, workspace: workspace, now: now),
                   var entry = agents[key] as? [String: Any] else { continue }
             entry["usagePercent"] = reading.percentUsed
             entry["usageLabel"] = reading.label
@@ -73,6 +94,18 @@ enum CodexSessionContext {
             }
         }
         return latest.filter { !ambiguous.contains($0.key) }.mapValues { $0.0 }
+    }
+
+    /// Same file, same size and modification time: nothing new was written, so the last answer still stands.
+    private static func cachedReading(_ url: URL, id: String, workspace: String, now: Date) -> Reading? {
+        let values = try? url.resourceValues(forKeys: [.contentModificationDateKey, .fileSizeKey])
+        let stamp = "\(url.path):\(values?.contentModificationDate?.timeIntervalSince1970 ?? 0):\(values?.fileSize ?? 0)"
+        lock.lock()
+        if let hit = readings[id], hit.stamp == stamp { lock.unlock(); return hit.reading }
+        lock.unlock()
+        let fresh = read(url, id: id, workspace: workspace, now: now)
+        lock.lock(); readings[id] = (stamp, fresh); lock.unlock()
+        return fresh
     }
 
     private static func read(_ url: URL, id: String, workspace: String, now: Date) -> Reading? {

@@ -35,6 +35,7 @@ let package = Package(
                 "LyricsMatching.swift",
                 "CalendarOccurrence.swift",
                 "BoundedRead.swift",
+                "AgentTranscriptActivity.swift",
                 "Onboarding/OnboardingStep.swift",
                 "Onboarding/OnboardingFlow.swift",
                 "Settings/AccentPalette.swift",

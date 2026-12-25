@@ -24,9 +24,14 @@ enum AgentAXContext {
     static func requestAccess() { Task { @MainActor in DynamacAccessibilityMonitor.shared.requestAccess() } }
     static func openSettingsPane() { Task { @MainActor in _ = DynamacAccessibilityMonitor.shared.openSettings() } }
     static func activate(_ app: NSRunningApplication) {
-        NSApp.hide(nil)
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.06) {
-            _ = app.activate(options: [.activateAllWindows, .activateIgnoringOtherApps])
+        // Never hide Dynamac itself: hiding the app hides the notch panel, and it would stay gone.
+        // `activate` is ignored for an app that is not frontmost, and Dynamac never is; opening the app works.
+        if let url = app.bundleURL {
+            let configuration = NSWorkspace.OpenConfiguration()
+            configuration.activates = true
+            NSWorkspace.shared.openApplication(at: url, configuration: configuration)
+        } else {
+            _ = app.activate(options: [.activateAllWindows])
         }
     }
 }

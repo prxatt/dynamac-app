@@ -5,7 +5,7 @@ import SwiftUI
 final class OrbClock {
     struct Levels { var work = 0.0, attention = 0.0, unread = 0.0, phase = 0.0, spin = 0.0 }
     private var last: Date?
-    private var speed = 0.35
+    private var speed = 0.8
     private(set) var levels = Levels()
 
     func advance(to date: Date, working: Bool, attention: Bool, unread: Bool, animated: Bool) -> Levels {
@@ -13,7 +13,7 @@ final class OrbClock {
             // The first reading is the starting state, not a transition.
             self.last = date
             levels.work = working ? 1 : 0; levels.attention = attention ? 1 : 0; levels.unread = unread ? 1 : 0
-            speed = working ? 2.4 : 0.35
+            speed = working ? 2.4 : 0.8
             return levels
         }
         let dt = min(0.25, max(0, date.timeIntervalSince(last)))
@@ -22,7 +22,7 @@ final class OrbClock {
         ease(&levels.work, to: working ? 1 : 0, over: 0.45)
         ease(&levels.attention, to: attention ? 1 : 0, over: 0.35)
         ease(&levels.unread, to: unread ? 1 : 0, over: 0.5)
-        ease(&speed, to: working ? 2.4 : 0.35, over: 0.8)
+        ease(&speed, to: working ? 2.4 : 0.8, over: 0.8)
         if animated {
             levels.phase += dt * speed
             levels.spin += dt * (30 + 190 * levels.work)
@@ -49,9 +49,19 @@ struct AgentFluidOrb: View {
 
     private var isActive: Bool { working || attention || unread }
 
+    /// Small orbs (the closed notch) draw less often than the large ones.
+    private var frameInterval: TimeInterval {
+        let small = size < 24
+        if isActive || fastFrames { return small ? 1.0 / 20.0 : 1.0 / 30.0 }
+        return small ? 1.0 / 12.0 : 1.0 / 20.0
+    }
+
+    /// "Done" is green for every agent, so a finished result reads the same everywhere.
+    static let doneGreen = Color(red: 0.26, green: 0.86, blue: 0.5)
+
     var body: some View {
         // One steady clock whenever the orb is on screen, so state changes can ease in and out.
-        TimelineView(.animation(minimumInterval: (isActive || fastFrames) ? 1 / 24 : 1 / 8, paused: animationTime != nil || !visible || reduceMotion)) { timeline in
+        TimelineView(.animation(minimumInterval: frameInterval, paused: animationTime != nil || !visible || reduceMotion)) { timeline in
             let lv: OrbClock.Levels = {
                 if let animationTime { return .init(work: working ? 1 : 0, attention: attention ? 1 : 0, unread: unread ? 1 : 0, phase: animationTime, spin: animationTime * 90) }
                 if reduceMotion { return .init(work: working ? 1 : 0, attention: attention ? 1 : 0, unread: unread ? 1 : 0, phase: 0, spin: 0) }
@@ -62,62 +72,14 @@ struct AgentFluidOrb: View {
             let accent = exhausted ? Color.orange : color
             let t = lv.phase
             let breath = (1 - cos(t * 2 * .pi / 6)) / 2
-            Canvas { context, canvas in
-                let edge = min(canvas.width, canvas.height)
-                let inset = edge * 0.085
-                let sphere = CGRect(x: inset, y: inset, width: edge - inset * 2, height: edge - inset * 2)
-                let brightness = exhausted ? 0.32 : min(1, 0.8 + 0.2 * lv.work + 0.12 * max(lv.unread, lv.attention))
-                context.clip(to: Path(ellipseIn: sphere))
-                context.fill(Path(ellipseIn: sphere), with: .linearGradient(
-                    Gradient(colors: [.black.opacity(0.92), accent.opacity(brightness * 0.55), .black.opacity(0.96)]),
-                    startPoint: CGPoint(x: edge * 0.2, y: 0), endPoint: CGPoint(x: edge * 0.8, y: edge)))
-
-                // A six-second breath carries two broad currents through the glass.
-                // Their movement and contrast remain visible even at a 28-point diameter.
-                for index in 0..<2 {
-                    let phase = Double(index) * .pi
-                    let center = CGPoint(x: edge * (0.5 + 0.25 * sin(t * 0.34 + phase)),
-                                         y: edge * (0.5 + 0.22 * cos(t * 0.28 + phase)))
-                    context.fill(Path(ellipseIn: sphere), with: .radialGradient(
-                        Gradient(colors: [accent.opacity(brightness * (0.7 + 0.25 * breath)), .clear]),
-                        center: center, startRadius: edge * 0.025, endRadius: edge * 0.48))
-                    var ribbon = Path()
-                    ribbon.move(to: CGPoint(x: -edge * 0.15, y: edge * (index == 0 ? 0.72 : 0.3)))
-                    ribbon.addCurve(to: CGPoint(x: edge * 1.15, y: edge * (index == 0 ? 0.28 : 0.8)),
-                                    control1: CGPoint(x: edge * 0.22, y: edge * (0.15 + 0.24 * sin(t * 0.4 + phase))),
-                                    control2: CGPoint(x: edge * 0.74, y: edge * (0.85 + 0.22 * cos(t * 0.32 + phase))))
-                    // The soft bloom needs a blur pass; at small sizes it is invisible and costs the most.
-                    if edge >= 40 {
-                        var bloom = context
-                        bloom.addFilter(.blur(radius: edge * 0.07))
-                        bloom.stroke(ribbon, with: .color(accent.opacity(brightness * 0.9)),
-                                     style: StrokeStyle(lineWidth: edge * 0.23, lineCap: .round))
-                    }
-                    context.stroke(ribbon, with: .linearGradient(
-                        Gradient(colors: [.clear, accent.opacity(brightness), .white.opacity(brightness * (0.48 + 0.22 * breath)), .clear]),
-                        startPoint: CGPoint(x: 0, y: edge), endPoint: CGPoint(x: edge, y: 0)),
-                        style: StrokeStyle(lineWidth: edge * (0.075 + 0.025 * breath), lineCap: .round))
-                }
-                // Depth: darkened limb, warm bounce light low-right, thin bright fresnel edge.
-                context.fill(Path(ellipseIn: sphere), with: .radialGradient(
-                    Gradient(colors: [.clear, .clear, .black.opacity(0.55)]),
-                    center: CGPoint(x: edge * 0.42, y: edge * 0.40), startRadius: edge * 0.05, endRadius: edge * 0.56))
-                context.fill(Path(ellipseIn: sphere), with: .radialGradient(
-                    Gradient(colors: [accent.opacity(brightness * 0.55), .clear]),
-                    center: CGPoint(x: edge * 0.72, y: edge * 0.84), startRadius: 0, endRadius: edge * 0.34))
-                context.stroke(Path(ellipseIn: sphere.insetBy(dx: edge * 0.012, dy: edge * 0.012)), with: .linearGradient(
-                    Gradient(colors: [.white.opacity(0.0), accent.opacity(brightness * 0.9), .white.opacity(brightness * 0.55)]),
-                    startPoint: CGPoint(x: edge * 0.2, y: edge * 0.1), endPoint: CGPoint(x: edge * 0.85, y: edge)),
-                    lineWidth: edge * 0.045)
-                // Crisp reflected light reads as glass rather than a flat colored bead.
-                let highlight = CGPoint(x: edge * (0.29 + 0.07 * sin(t * 0.4)), y: edge * (0.25 + 0.04 * breath))
-                context.fill(Path(ellipseIn: sphere), with: .radialGradient(
-                    Gradient(colors: [.white.opacity(brightness * 0.9), .white.opacity(brightness * 0.16), .clear]),
-                    center: highlight, startRadius: 0, endRadius: edge * 0.22))
-                let glint = CGRect(x: highlight.x - edge * 0.055, y: highlight.y - edge * 0.025,
-                                   width: edge * 0.11, height: edge * 0.05)
-                context.fill(Path(ellipseIn: glint), with: .color(.white.opacity(brightness * 0.85)))
-            }
+            let sphereEdge = size * 0.83
+            let brightness = exhausted ? 0.32 : min(1.15, 0.86 + 0.18 * lv.work + 0.1 * max(lv.unread, lv.attention))
+            Circle().fill(.black)
+                .frame(width: sphereEdge, height: sphereEdge)
+                .colorEffect(ShaderLibrary.agentOrb(
+                    .float2(sphereEdge, sphereEdge), .float(t), .float(lv.work), .float(lv.attention), .float(lv.unread),
+                    .float(brightness), .color(accent), .color(Self.doneGreen)))
+                .frame(width: size, height: size)
             .scaleEffect(1 + (0.02 - 0.0) * lv.work * (2 * breath - 1))
             .background {
                 // Halos fade with the state: idle orbs keep a faint glow, working orbs a strong breathing one.

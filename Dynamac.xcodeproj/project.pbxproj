@@ -13,7 +13,6 @@
 		111BEA6F2ED166E20079DD4E /* MacroVisionKit in Frameworks */ = {isa = PBXBuildFile; productRef = 111BEA6E2ED166E20079DD4E /* MacroVisionKit */; };
 		112B0EB82E30DD0F00562D6C /* MediaRemoteAdapterTestClient in Resources */ = {isa = PBXBuildFile; fileRef = 112B0EB52E30DD0F00562D6C /* MediaRemoteAdapterTestClient */; };
 		112B0EB92E30DD0F00562D6C /* mediaremote-adapter.pl in Resources */ = {isa = PBXBuildFile; fileRef = 112B0EB32E30DD0F00562D6C /* mediaremote-adapter.pl */; };
-		112B0EBB2E30DD5000562D6C /* MediaRemoteAdapter.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 112B0EBA2E30DD5000562D6C /* MediaRemoteAdapter.framework */; };
 		1153BD912D986DB300979FB0 /* PlaybackState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1153BD902D986DB300979FB0 /* PlaybackState.swift */; };
 		117AB5172E30E09C00558921 /* MediaRemoteAdapter.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 112B0EBA2E30DD5000562D6C /* MediaRemoteAdapter.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		1194E8852EA57D23009C82D6 /* SkyLightWindow in Frameworks */ = {isa = PBXBuildFile; productRef = 1194E8842EA57D23009C82D6 /* SkyLightWindow */; };
@@ -33,6 +32,7 @@
 		D14AC0DEBB00000000000001 /* AgentWindowBridgePayload.swift in Sources */ = {isa = PBXBuildFile; fileRef = D14AC0DEAA00000000000001 /* AgentWindowBridgePayload.swift */; };
 		D14AC0DEBB00000000000002 /* AgentStatusPayload.swift in Sources */ = {isa = PBXBuildFile; fileRef = D14AC0DEAA00000000000002 /* AgentStatusPayload.swift */; };
 		D14AC0DEBB00000000000003 /* CodexSessionContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = D14AC0DEAA00000000000003 /* CodexSessionContext.swift */; };
+		D14AC0DEBB00000000000005 /* AgentTranscriptActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = D14AC0DEAA00000000000005 /* AgentTranscriptActivity.swift */; };
 		D14AC0DEBB00000000000004 /* CodexAccountUsagePayload.swift in Sources */ = {isa = PBXBuildFile; fileRef = D14AC0DEAA00000000000004 /* CodexAccountUsagePayload.swift */; };
 /* End PBXBuildFile section */
 
@@ -90,6 +90,7 @@
 		D14AC0DEAA00000000000001 /* AgentWindowBridgePayload.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DynamacApp/Dynamac/AgentWindowBridgePayload.swift; sourceTree = SOURCE_ROOT; };
 		D14AC0DEAA00000000000002 /* AgentStatusPayload.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DynamacApp/Dynamac/AgentStatusPayload.swift; sourceTree = SOURCE_ROOT; };
 		D14AC0DEAA00000000000003 /* CodexSessionContext.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DynamacApp/Dynamac/CodexSessionContext.swift; sourceTree = SOURCE_ROOT; };
+		D14AC0DEAA00000000000005 /* AgentTranscriptActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DynamacApp/Dynamac/AgentTranscriptActivity.swift; sourceTree = SOURCE_ROOT; };
 		D14AC0DEAA00000000000004 /* CodexAccountUsagePayload.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DynamacApp/Dynamac/CodexAccountUsagePayload.swift; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
@@ -123,7 +124,6 @@
 				111BEA5F2ED07A340079DD4E /* MacroVisionKit in Frameworks */,
 				9A987A102C73CA8D005CA465 /* Collections in Frameworks */,
 				1194E8852EA57D23009C82D6 /* SkyLightWindow in Frameworks */,
-				112B0EBB2E30DD5000562D6C /* MediaRemoteAdapter.framework in Frameworks */,
 				14D0321D2C68F3350096E6A1 /* Sparkle in Frameworks */,
 				111BEA6F2ED166E20079DD4E /* MacroVisionKit in Frameworks */,
 				11F748732EC9DA9300F841DB /* Lottie in Frameworks */,
@@ -391,6 +391,7 @@
 				D14AC0DEBB00000000000003 /* CodexSessionContext.swift in Sources */,
 				D14AC0DEBB00000000000004 /* CodexAccountUsagePayload.swift in Sources */,
 				D14AC0DEBB00000000000001 /* AgentWindowBridgePayload.swift in Sources */,
+				D14AC0DEBB00000000000005 /* AgentTranscriptActivity.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

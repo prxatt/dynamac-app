@@ -26,7 +26,10 @@ extension AppDelegate {
             "frameW": frame?.size.width ?? -1,
             "frameH": frame?.size.height ?? -1,
             "ts": Date().timeIntervalSince1970,
+            "agents": AgentsStatusBoard.shared.snapshots.map { "\($0.tool.rawValue): \($0.state.label)" },
+            "displayAgents": AgentsStatusBoard.shared.displayAgents.map { "\($0.tool.rawValue): \($0.state.label)" },
         ]
+        writeSmokeImage()
         guard let data = try? JSONSerialization.data(withJSONObject: report, options: [.prettyPrinted]) else {
             return
         }
@@ -47,5 +50,15 @@ extension AppDelegate {
             )
             try? data.write(to: url, options: .atomic)
         }
+    }
+
+    /// A picture of the notch panel's own content, drawn by the app itself, so tooling can look at it without
+    /// screen-recording permission. Development only (same guard as the report).
+    private func writeSmokeImage() {
+        guard let view = window?.contentView,
+              let rep = view.bitmapImageRepForCachingDisplay(in: view.bounds) else { return }
+        view.cacheDisplay(in: view.bounds, to: rep)
+        guard let png = rep.representation(using: .png, properties: [:]) else { return }
+        try? png.write(to: URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("dynamac-smoke.png"), options: .atomic)
     }
 }

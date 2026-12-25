@@ -93,6 +93,40 @@ final class DynamacXPCHelper: NSObject, DynamacXPCHelperProtocol {
         reply(DynamacAgentMCPInstaller.readAgentStatusJSON())
     }
 
+    func readAgentTranscriptActivity(_ kinds: [String], with reply: @escaping (String) -> Void) {
+        let wanted = kinds.compactMap(AgentTranscriptActivity.Kind.init(rawValue:))
+        reply(AgentTranscriptActivity.encode(AgentTranscriptActivity.scanAll(kinds: wanted)))
+    }
+
+    func openAgentLink(_ url: String, bundleID: String, with reply: @escaping (Bool) -> Void) {
+        let allowedSchemes: Set<String> = ["claude", "codex", "cursor"]
+        let allowedBundles: Set<String> = ["com.anthropic.claudefordesktop", "com.anthropic.claude", "com.anthropic.Claude", "com.anthropic.claude-code",
+            "com.anthropic.claudecode", "com.todesktop.230313mzl4w4u92", "com.cursor.Cursor", "com.cursor.cursor", "com.cursor.ide",
+            "com.openai.codex", "com.openai.Codex", "com.openai.chatgpt.codex", "com.openai.chat", "com.openai.ChatGPT"]
+        func run(_ arguments: [String]) -> Bool {
+            let process = Process()
+            process.executableURL = URL(fileURLWithPath: "/usr/bin/open")
+            process.arguments = arguments
+            do {
+                try process.run()
+                process.waitUntilExit()
+                return process.terminationStatus == 0
+            } catch {
+                return false
+            }
+        }
+        guard allowedBundles.contains(bundleID) else { reply(false); return }
+        var linked = true
+        if !url.isEmpty {
+            guard let parsed = URL(string: url), let scheme = parsed.scheme?.lowercased(), allowedSchemes.contains(scheme) else { reply(false); return }
+            linked = run([parsed.absoluteString])
+        }
+        // A link to a chat the app does not know opens nothing and does not bring the app forward, so the app is
+        // always brought forward too.
+        let forward = run(["-b", bundleID])
+        reply(linked && forward)
+    }
+
     func readCodexAccountUsage(with reply: @escaping (String) -> Void) {
         Self.codexReader.read(reply: reply)
     }

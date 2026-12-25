@@ -70,7 +70,7 @@ final class CodexAccountUsageReader: @unchecked Sendable {
             self.reading = true
             let deadline = DispatchWorkItem { [weak self] in self?.fail(.unavailable) }
             self.deadline = deadline
-            self.queue.asyncAfter(deadline: .now() + 2.5, execute: deadline)
+            self.queue.asyncAfter(deadline: .now() + (self.process == nil ? 8 : 4), execute: deadline)
             if self.process == nil { self.start() }
             else if self.initialized { self.requestLimits() }
         }
@@ -84,7 +84,7 @@ final class CodexAccountUsageReader: @unchecked Sendable {
             self.stop()
         }
         idle = item
-        queue.asyncAfter(deadline: .now() + 20, execute: item)
+        queue.asyncAfter(deadline: .now() + 180, execute: item)
     }
 
     private func start() {

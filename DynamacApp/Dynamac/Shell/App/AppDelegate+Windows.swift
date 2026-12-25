@@ -55,7 +55,7 @@ extension AppDelegate {
             queue: .main
         ) { [weak self] note in
             MainActor.assumeIsolated {
-                guard let self, let moved = note.object as? NSWindow,
+                guard let self, !self.isPlacingWindows, let moved = note.object as? NSWindow,
                       moved is DynamacNotchWindow else { return }
                 self.adjustWindowPosition()
                 NotchClickThrough.shared.refresh()
@@ -136,6 +136,9 @@ extension AppDelegate {
     // MARK: Placement of every panel
 
     @objc func adjustWindowPosition(changeAlpha: Bool = false) {
+        guard !isPlacingWindows else { return }
+        isPlacingWindows = true
+        defer { isPlacingWindows = false }
         if Defaults[.showOnAllDisplays] {
             placeWindowsOnAllDisplays(changeAlpha: changeAlpha)
         } else {

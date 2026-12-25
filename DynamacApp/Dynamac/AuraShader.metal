@@ -87,8 +87,9 @@ static float2 rot(float2 p, float a) { return float2(p.x * cos(a) - p.y * sin(a)
 
 // MARK: Styles. Each returns an OKLab color for uv (0...1, aspect-corrected centered coords in `c`).
 
-// 0. Mesh: five soft pools of color on slow Lissajous paths, blended like a mesh gradient.
-static float3 styleMesh(thread const float3 *cs, float2 c, float t, float density, float angle, float s1, float s2) {
+// 0. Mesh: five soft pools of color on slow Lissajous paths, blended like a mesh gradient. Each pool also raises
+// a soft dome in a height field, which is lit like glossy gel, so the blend has volume and not just color.
+static float3 meshField(thread const float3 *cs, float2 c, float t, float density, float angle, float s1, float s2, thread float &height) {
     float2 q = rot(c, angle * 0.4);
     q += 0.05 * float2(sin(q.y * 3.1 * density + t * 0.5), cos(q.x * 2.7 * density - t * 0.43));
     float3 acc = 0.0; float wsum = 0.0;
@@ -101,7 +102,26 @@ static float3 styleMesh(thread const float3 *cs, float2 c, float t, float densit
         float w = exp(-d * d * (6.0 + 2.0 * density));
         acc += cs[i] * w; wsum += w;
     }
+    height = log(1.0 + wsum * 1.6);
     return acc / max(wsum, 1e-4);
+}
+static float3 styleMesh(thread const float3 *cs, float2 c, float2 uv, float aspect, float t, float density, float angle, float s1, float s2, float strength, float energy) {
+    float h0, hx, hy, hxm, hym;
+    float3 lab = meshField(cs, c, t, density, angle, s1, s2, h0);
+    float e = 0.02;
+    meshField(cs, c + float2(e, 0), t, density, angle, s1, s2, hx);
+    meshField(cs, c - float2(e, 0), t, density, angle, s1, s2, hxm);
+    meshField(cs, c + float2(0, e), t, density, angle, s1, s2, hy);
+    meshField(cs, c - float2(0, e), t, density, angle, s1, s2, hym);
+    float2 grad = float2(hx - hxm, hy - hym) / (2.0 * e);
+    lab = lightSurface(lab, grad * 0.55, uv, aspect, t, strength * 0.8, energy * 0.3, cs[4]);
+    // A second, finer layer of slow drifting cloud over the pools: lightness and a little chroma, so the blend has
+    // grain of its own and the light seems to move through it.
+    float2 w = rot(c, angle * 0.4);
+    float n = auraFbm(w * 3.2 + float2(t * 0.11, -t * 0.08) + 1.6 * auraFbm(w * 1.3 - float2(t * 0.06, t * 0.05)));
+    lab.x += (n - 0.5) * 0.62 * (0.6 + 0.5 * energy);
+    lab.yz *= 0.75 + 0.6 * n;
+    return lab;
 }
 
 // 1. Silk: gradient-noise cloth, lit by a wandering light; lighting moves lightness and keeps the colors.
@@ -141,7 +161,7 @@ static float3 styleCaustics(thread const float3 *cs, float2 c, float t, float de
     v = 1.17 - pow(max(v, 0.0), 1.4);
     float web = pow(clamp(abs(v), 0.0, 1.0), 8.0);
     float depth = 0.5 + 0.5 * auraNoise(c * 1.6 + t * 0.04);
-    float3 lab = palette(cs, 0.10 + 0.55 * depth);
+    float3 lab = palette(cs, 0.02 + 0.68 * depth);
     float3 glow = palette(cs, 0.95);
     lab = mix(lab, glow, clamp(web * 0.85 * energy, 0.0, 0.8));
     lab.x += web * 0.08 * energy;
@@ -194,6 +214,31 @@ static float3 styleWaves(thread const float3 *cs, float2 c, float2 uv, float t, 
     return lab;
 }
 
+// MARK: Depth passes
+
+// Soft out-of-focus lights drifting slowly at different depths. They add lightness only, so they read as distance
+// and air behind the picture and never as shapes on it.
+static float bokehLights(float2 c, float aspect, float t) {
+    float acc = 0.0;
+    for (int i = 0; i < 7; i++) {
+        float fi = float(i);
+        float2 pos = float2(aspect * 0.55 * sin(t * (0.050 + 0.013 * fi) + fi * 2.7),
+                            0.55 * cos(t * (0.041 + 0.011 * fi) + fi * 1.9));
+        float r = 0.10 + 0.07 * fract(fi * 0.37 + 0.11);
+        float d = length(c - pos);
+        float pulse = 0.55 + 0.45 * sin(t * (0.25 + 0.05 * fi) + fi * 1.3);
+        acc += smoothstep(r, r * 0.35, d) * pulse * (0.6 + 0.4 * fract(fi * 0.53));
+    }
+    return acc;
+}
+
+// A broad band of light that crosses the sheet very slowly, like a window moving over a wall.
+static float lightSweep(float2 c, float t) {
+    float axis = dot(c, float2(0.83, 0.56));
+    float p = axis - 0.95 * sin(t * 0.095 + 0.7);
+    return exp(-p * p * 6.5);
+}
+
 // MARK: Entry
 
 [[ stitchable ]] half4 silkAura(float2 position, half4 current, float4 bounds, float time,
@@ -210,17 +255,37 @@ static float3 styleWaves(thread const float3 *cs, float2 c, float2 uv, float t, 
 
     float3 lab;
     int st = int(style + 0.5);
-    if (st == 0) lab = styleMesh(cs, c, time, density, angle, s1, s2);
+    if (st == 0) lab = styleMesh(cs, c, uv, aspect, time, density, angle, s1, s2, strength, energy);
     else if (st == 1) lab = styleSilk(cs, c, uv, aspect, time, density, strength, angle, energy);
     else if (st == 2) lab = styleCaustics(cs, c, time, density, angle, energy);
     else if (st == 3) lab = styleMarble(cs, c, uv, aspect, time, density, angle, strength, energy);
     else lab = styleWaves(cs, c, uv, time, density, angle, s1, s2, energy);
 
+    // Depth: distant lights, a sweeping band of light, then a firmer tonal curve so shadows are deep and lights are
+    // bright. Without these a quiet cover is one flat wash.
+    float avgChroma = (length(c1.yz) + length(c2.yz) + length(c3.yz) + length(c4.yz) + length(c5.yz)) / 5.0;
+    float mono = 1.0 - smoothstep(0.012, 0.06, avgChroma);
+    float bok = bokehLights(c, aspect, time);
+    lab.x += bok * (0.030 + 0.020 * mono) * energy;
+    lab.yz = mix(lab.yz, c5.yz, clamp(bok * 0.06, 0.0, 0.18));
+    float sweep = lightSweep(c, time);
+    lab.x += sweep * (0.055 + 0.04 * mono) * energy;
+    // An S-curve on lightness, stronger for grayscale covers, which have no color to carry the picture.
+    float k = 0.30 + 0.35 * mono;
+    float m = lab.x - 0.5;
+    lab.x = 0.5 + m * (1.0 + k * (1.0 - clamp(abs(m) * 2.0, 0.0, 1.0)));
+    // Grayscale gets a quiet split tone, cool in the shadows and warm in the lights, so black and white feels
+    // lit and not printed. It stays well inside "gray".
+    float tone = smoothstep(0.15, 0.85, lab.x);
+    float2 cool = float2(-0.012, -0.022), warm = float2(0.014, 0.020);
+    lab.yz += mix(cool, warm, tone) * mono * 0.35;
+
     // Slow breath: the whole sheet lifts and settles, and a soft vignette keeps the middle calm.
     float breath = 0.5 + 0.5 * sin(time * 0.9);
     lab.x *= 0.97 + 0.05 * energy * breath;
-    float vignette = smoothstep(1.2, 0.3, length(c * float2(0.72, 1.0)));
-    lab.x *= 0.86 + 0.14 * vignette;
+    float vr = length(c * float2(0.72, 1.0));
+    float vignette = smoothstep(1.25, 0.25, vr);
+    lab.x *= 0.78 + 0.22 * vignette;
 
     // Tone map instead of darkening: lightness is eased below a ceiling so white text holds, colors stay vivid.
     float ceiling = 0.80;

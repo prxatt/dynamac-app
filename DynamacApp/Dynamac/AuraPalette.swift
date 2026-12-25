@@ -102,10 +102,10 @@ struct AuraLook: Equatable {
 
         let lengthFactor = duration > 30 ? min(1.3, max(0.75, 200 / duration)) : 1.0
         let speedRange: ClosedRange<Double> = switch style {
-        case .mesh, .waves: 0.20...0.34
-        case .marble: 0.16...0.28
-        case .silk: 0.14...0.28
-        case .caustics: 0.22...0.36
+        case .mesh, .waves: 0.26...0.42
+        case .marble: 0.22...0.36
+        case .silk: 0.20...0.36
+        case .caustics: 0.28...0.44
         }
         let densityRange: ClosedRange<Double> = switch style {
         case .mesh: 0.8...1.5
@@ -143,10 +143,12 @@ struct AuraLook: Equatable {
         labs = Array(labs.prefix(5))
 
         let meanChroma = labs.map(\.chroma).reduce(0, +) / 5
+        // Grayscale covers get the widest range, deep blacks to bright whites, so they have real light and shade.
+        let grayscale = meanChroma < 0.03
         for i in labs.indices {
             // A wide lightness range, so even a quiet cover has light and shade for the cloth to move through.
-            let target: Float = 0.20 + 0.66 * Float(i) / 4
-            labs[i].l = labs[i].l * 0.30 + target * 0.70
+            let target: Float = grayscale ? 0.08 + 0.84 * Float(i) / 4 : 0.20 + 0.66 * Float(i) / 4
+            labs[i].l = labs[i].l * (grayscale ? 0.15 : 0.30) + target * (grayscale ? 0.85 : 0.70)
             if labs[i].chroma > 0.006 {
                 // Muted covers (beige, warm gray) get a stronger lift so their tint reads; vivid ones a gentle one.
                 let gain: Float = labs[i].chroma < 0.06 ? 2.4 : 1.18

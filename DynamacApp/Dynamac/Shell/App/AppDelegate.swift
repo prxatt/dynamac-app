@@ -39,6 +39,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     /// Screen layout seen at the last change, to ignore no-op reconfigurations.
     var knownScreenLayout: [ScreenSignature] = []
+    /// True while panels are being placed. A panel moving to a display posts a notification that
+    /// would otherwise re-enter placement and create panels without end (seen as a stack overflow on wake).
+    var isPlacingWindows = false
 
     /// Pending close scheduled by a previous toggle; cancelled by the next one.
     var closeNotchTask: Task<Void, Never>?
@@ -70,8 +73,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         _ = DynamacAccessibilityMonitor.shared
         DynamacStorage.performMaintenance()
         AgentsStatusBoard.shared.startPolling()
+        // Anyone who connected agents before gets their hooks and launcher repaired quietly. The install is
+        // idempotent: it rewrites nothing that is already right.
+        if UserDefaults.standard.bool(forKey: "dynamacLiveStatusConfigured") {
+            Task { _ = await DynamacAgentMCPSetup.install() }
+        }
         MusicManager.shared.forceUpdate()
 
+        if NSApp.isHidden { NSApp.unhide(nil) }
         registerObservers()
         registerShortcuts()
 
@@ -105,8 +114,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     /// Dock click or a second launch of the same build: surface the notch, spawn nothing.
+    /// With the menu bar icon hidden, opening Dynamac again from Finder or Spotlight is the way back to
+    /// Settings and Quit, so it shows Settings as well as the notch.
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
         presentNotch(open: true)
+        if !Defaults[.menubarIcon] { SettingsWindowController.shared.showWindow() }
         return false
     }
 

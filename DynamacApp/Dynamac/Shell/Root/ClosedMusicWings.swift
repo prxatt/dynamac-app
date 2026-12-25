@@ -36,7 +36,7 @@ struct ClosedMusicWings: View {
 
     /// Agents that matter now, most urgent first.
     private var activeAgents: [AgentStatusSnapshot] {
-        agentsBoard.displayAgents
+        agentsBoard.orbAgents
             .filter { $0.state == .needsYou || $0.state == .thinking || agentsBoard.hasUnviewedCompletion(for: $0) }
             .sorted { urgency($0) < urgency($1) }
     }
